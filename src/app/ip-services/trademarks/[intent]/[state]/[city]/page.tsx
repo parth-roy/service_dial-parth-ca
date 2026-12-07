@@ -45,6 +45,11 @@ const INTENT_LABELS: Record<
     form: "Form TM-O",
     description: "Statutory opposition representation and defense before the Trade Marks Registry.",
   },
+  "show-cause-hearing": {
+    title: "Show Cause Hearing Representation",
+    form: "Form TM-M / Rule 33",
+    description: "Virtual hearing advocacy and examination defense before CGPDTM Hearing Officers.",
+  },
 };
 
 export async function generateMetadata({ params }: CityIntentPageProps): Promise<Metadata> {

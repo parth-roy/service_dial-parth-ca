@@ -31,6 +31,9 @@ export async function generateMetadata({ params }: OfficeGuideProps): Promise<Me
   return {
     title: `${officeName} Trade Marks Registry Office Guide | IP India Jurisdictions`,
     description: `Complete guide to the ${officeName} Trade Marks Registry jurisdiction, official address, territorial coverage, virtual hearing rooms, and cause lists.`,
+    alternates: {
+      canonical: `https://servicedialtm.com/ip-services/jurisdiction/${office}`,
+    },
   };
 }
 

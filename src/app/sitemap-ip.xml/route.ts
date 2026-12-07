@@ -4,14 +4,31 @@ import { IPPageAsset, Geography, Jurisdiction } from "@/models";
 export const revalidate = 86400; // 24 hours ISR
 
 const CORRUPTED_SLUG_RE = /(?:-\d+)+$/;
+const RELEASE_DATE = "2026-12-07";
 
 export async function GET() {
   const BASE_URL = "https://servicedialtm.com";
 
+  // Authoritative non-Mumbai IP hub, tools, and jurisdiction pages owned by sitemap-ip.xml
+  // (Mumbai jurisdiction & Mumbai-jurisdiction State-Hub URLs are owned exclusively by sitemap-mumbai.xml)
+  const coreIpEntries: { path: string; priority: string; changefreq: string }[] = [
+    { path: "ip-services", priority: "1.0", changefreq: "weekly" },
+    { path: "ip-services/class-finder", priority: "0.9", changefreq: "weekly" },
+    { path: "ip-services/tools/fee-calculator", priority: "0.9", changefreq: "weekly" },
+    { path: "ip-services/tools/status-check", priority: "0.9", changefreq: "weekly" },
+    { path: "ip-services/tools/hearing-cause-lists", priority: "0.85", changefreq: "weekly" },
+    { path: "ip-services/jurisdiction/new-delhi", priority: "0.85", changefreq: "monthly" },
+    { path: "ip-services/jurisdiction/chennai", priority: "0.85", changefreq: "monthly" },
+    { path: "ip-services/jurisdiction/kolkata", priority: "0.85", changefreq: "monthly" },
+    { path: "ip-services/jurisdiction/ahmedabad", priority: "0.85", changefreq: "monthly" },
+  ];
+
+  const seenPaths = new Set<string>(coreIpEntries.map((e) => e.path));
+  const dynamicEntries: { path: string; lastMod: string; priority: string; changefreq: string }[] = [];
+
   try {
     await dbConnect();
 
-    // Exclude Mumbai-jurisdiction City-Intent & State-Hub URLs owned by sitemap-mumbai.xml
     const mumbaiOffice = (await Jurisdiction.findOne({ officeName: "Mumbai" }).lean()) as any;
     let mumbaiGeoIds = new Set<string>();
     if (mumbaiOffice?._id) {
@@ -23,74 +40,80 @@ export async function GET() {
       publicationState: "Published",
     }).lean()) as any[];
 
-    // Exclude City-Intent routes to eliminate 31,500+ programmatic doorway URLs from crawl budget
-    const filteredAssets = assets.filter((a: any) => {
-      if (!a.slug || CORRUPTED_SLUG_RE.test(a.slug)) return false;
-      if (a.routeFamily === "City-Intent") return false; // Strictly excluded
+    for (const a of assets) {
+      if (!a.slug || CORRUPTED_SLUG_RE.test(a.slug)) continue;
+      if (a.routeFamily === "City-Intent") continue;
+      const cleanPath = String(a.slug).replace(/^\/+/, "");
+      if (cleanPath === "ip-services/jurisdiction/mumbai") continue;
+      if (seenPaths.has(cleanPath)) continue;
+
       const isMumbaiOwned =
         a.routeFamily === "State-Hub" &&
         a.geographyId &&
         mumbaiGeoIds.has(a.geographyId.toString());
-      return !isMumbaiOwned;
-    });
+      if (isMumbaiOwned) continue;
 
-    const urlsXml = filteredAssets.map((a: any) => {
+      seenPaths.add(cleanPath);
       const lastMod = a.updatedAt
         ? new Date(a.updatedAt).toISOString().split("T")[0]
-        : new Date().toISOString().split("T")[0];
+        : RELEASE_DATE;
 
       let priority = "0.8";
-      if (a.slug === "ip-services") priority = "1.0";
-      else if (a.routeFamily === "Tool") priority = "0.9";
-      else if (a.routeFamily === "City-Intent") priority = "0.85";
+      if (a.routeFamily === "Tool") priority = "0.9";
+      else if (a.routeFamily === "State-Hub") priority = "0.85";
 
-      return `
+      dynamicEntries.push({ path: cleanPath, lastMod, priority, changefreq: "weekly" });
+    }
+  } catch (error) {
+    console.warn("[sitemap-ip]: MongoDB unavailable, serving static IP & Nice Class URLs", error);
+  }
+
+  const coreXml = coreIpEntries
+    .map(
+      (e) => `
   <url>
-    <loc>${BASE_URL}/${a.slug}</loc>
-    <lastmod>${lastMod}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>${priority}</priority>
-  </url>`;
-    }).join("");
+    <loc>${BASE_URL}/${e.path}</loc>
+    <lastmod>${RELEASE_DATE}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`
+    )
+    .join("");
 
-    const classUrlsXml = Array.from({ length: 45 }, (_, i) => i + 1).map((cNum) => `
+  const dynamicXml = dynamicEntries
+    .map(
+      (e) => `
+  <url>
+    <loc>${BASE_URL}/${e.path}</loc>
+    <lastmod>${e.lastMod}</lastmod>
+    <changefreq>${e.changefreq}</changefreq>
+    <priority>${e.priority}</priority>
+  </url>`
+    )
+    .join("");
+
+  const classUrlsXml = Array.from({ length: 45 }, (_, i) => i + 1)
+    .map(
+      (cNum) => `
   <url>
     <loc>${BASE_URL}/ip-services/trademarks/class/${cNum}</loc>
-    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
-    <changefreq>weekly</changefreq>
+    <lastmod>${RELEASE_DATE}</lastmod>
+    <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-  </url>`).join("");
+  </url>`
+    )
+    .join("");
 
-    const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
+  const sitemapContent = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${urlsXml}${classUrlsXml}
+${coreXml}${dynamicXml}${classUrlsXml}
 </urlset>`;
 
-    return new Response(sitemapContent, {
-      status: 200,
-      headers: {
-        "Content-Type": "application/xml; charset=utf-8",
-        "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=43200",
-      },
-    });
-  } catch (error) {
-    console.error("[sitemap-ip error]:", error);
-    // Fallback minimal sitemap on DB error
-    const fallback = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${BASE_URL}/ip-services</loc>
-    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>`;
-
-    return new Response(fallback, {
-      status: 200,
-      headers: {
-        "Content-Type": "application/xml; charset=utf-8",
-      },
-    });
-  }
+  return new Response(sitemapContent, {
+    status: 200,
+    headers: {
+      "Content-Type": "application/xml; charset=utf-8",
+      "Cache-Control": "public, s-maxage=86400, stale-while-revalidate=43200",
+    },
+  });
 }

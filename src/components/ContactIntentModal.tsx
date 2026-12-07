@@ -98,7 +98,7 @@ export default function ContactIntentModal({
   const [service, setService] = useState(initialService || SERVICES[0]);
   const [headcount, setHeadcount] = useState(HEADCOUNT_RANGES[1]);
   const [message, setMessage] = useState("");
-  const [dpdpConsent, setDpdpConsent] = useState(true);
+  const [dpdpConsent, setDpdpConsent] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -148,27 +148,27 @@ export default function ContactIntentModal({
   const validateForm = () => {
     const newErrors: Record<string, string> = {};
     const cleanName = name.trim();
-    const cleanPhone = phone.replace(/[\s-]/g, "");
+    const digitsOnly = phone.replace(/\D/g, "");
     const cleanEmail = email.trim();
 
     if (!cleanName) {
       newErrors.name = "Please enter your full name.";
     }
 
-    if (!cleanPhone) {
+    if (!digitsOnly) {
       newErrors.phone = "Mobile / WhatsApp number is required.";
-    } else if (!/^[6-9]\d{9}$/.test(cleanPhone)) {
-      newErrors.phone = "Enter a valid 10-digit Indian mobile number (e.g. 8777864949).";
+    } else if (digitsOnly.length < 7 || digitsOnly.length > 15) {
+      newErrors.phone = "Enter a valid 7 to 15 digit phone or WhatsApp number.";
     }
 
     if (!cleanEmail) {
-      newErrors.email = "Business email address is required.";
+      newErrors.email = "Email address is required.";
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
       newErrors.email = "Please provide a valid email format.";
     }
 
     if (!dpdpConsent) {
-      newErrors.dpdp = "Statutory consent under DPDP Act 2023 is required to connect.";
+      newErrors.dpdp = "Please tick consent under DPDP Act 2023 to proceed.";
     }
 
     setErrors(newErrors);
@@ -189,14 +189,7 @@ export default function ContactIntentModal({
     const cleanMessage = message.trim();
     const currentUrl = typeof window !== "undefined" ? window.location.href : "https://servicedialtm.com";
 
-    trackEvent("lead_submitted", {
-      channel,
-      service,
-      headcount,
-    });
-
-    // 1. Fire-and-forget push to internal backend (/api/lead-capture)
-    // Synchronously captures to MongoDB and triggers Google Sheets Webhook
+    // 1. Capture durable lead record; fire lead_submitted ONLY after confirmed save
     try {
       fetch("/api/lead-capture", {
         method: "POST",
@@ -214,7 +207,18 @@ export default function ContactIntentModal({
           dpdpConsent: true,
         }),
         keepalive: true,
-      }).catch((err) => console.warn("[Lead Capture Dispatch Notice]:", err));
+      })
+        .then(async (res) => {
+          const data = await res.json().catch(() => null);
+          if (res.ok && data?.saved) {
+            trackEvent("lead_submitted", {
+              channel,
+              service,
+              headcount,
+            });
+          }
+        })
+        .catch((err) => console.warn("[Lead Capture Dispatch Notice]:", err));
     } catch {}
 
     // 2. Immediate channel redirection (Zero friction for the user)
@@ -420,26 +424,21 @@ ${cleanName}`;
               />
             </Field>
 
-            <Field label="Mobile / WhatsApp Number" required error={errors.phone}>
-              <div className="relative flex">
-                <span className="inline-flex items-center px-2.5 rounded-l-lg border border-r-0 border-slate-300 bg-slate-50 text-xs font-bold text-slate-600">
-                  +91
-                </span>
-                <input
-                  type="tel"
-                  maxLength={10}
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value.replace(/\D/g, ""))}
-                  placeholder="87778 64949"
-                  className="w-full px-3 py-2 rounded-r-lg border border-slate-300 text-sm focus:border-sd-blue focus:ring-2 focus:ring-sd-blue/20 outline-none transition-all placeholder:text-slate-400"
-                />
-              </div>
+            <Field label="Phone / WhatsApp Number" required error={errors.phone}>
+              <input
+                type="tel"
+                maxLength={16}
+                value={phone}
+                onChange={(e) => setPhone(e.target.value.replace(/[^\d+\s-]/g, ""))}
+                placeholder="+91 87778 64949"
+                className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm focus:border-sd-blue focus:ring-2 focus:ring-sd-blue/20 outline-none transition-all placeholder:text-slate-400"
+              />
             </Field>
           </div>
 
           {/* Row 2: Business Email and Company */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-            <Field label="Business Email" required error={errors.email}>
+            <Field label="Email Address (Work or Personal)" required error={errors.email}>
               <input
                 type="email"
                 value={email}
@@ -542,8 +541,34 @@ ${cleanName}`;
               )}
             </button>
             <p className="text-center text-[11px] text-slate-400 mt-2">
-              🔒 Bilateral NDA Protected • 100% Confidential • Zero Spam Guarantee
+              🔒 Bilateral NDA Protected • Explicit Opt-In Only • Zero Spam Guarantee
             </p>
+            <div className="mt-3 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-[11px] text-slate-500">
+              <span>Prefer direct access?</span>
+              <a
+                href={`https://wa.me/${WHATSAPP_NUMBER}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackEvent("direct_channel_fallback", { channel: "whatsapp", service })}
+                className="font-bold text-emerald-700 hover:underline"
+              >
+                WhatsApp Direct
+              </a>
+              <a
+                href={`tel:${PHONE_NUMBER}`}
+                onClick={() => trackEvent("direct_channel_fallback", { channel: "call", service })}
+                className="font-bold text-blue-700 hover:underline"
+              >
+                Call +91 87778 64949
+              </a>
+              <a
+                href={`mailto:${EMAIL_ADDRESS}`}
+                onClick={() => trackEvent("direct_channel_fallback", { channel: "mail", service })}
+                className="font-bold text-[#b80f68] hover:underline"
+              >
+                Email Desk
+              </a>
+            </div>
           </div>
         </form>
       </div>

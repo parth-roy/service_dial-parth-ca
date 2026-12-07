@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { submitContactLead, ContactSubmissionState } from "./actions";
 import ScrollReveal from "@/components/ScrollReveal";
+import { trackEvent } from "@/lib/analytics";
 
 const services = [
   "Staffing & Recruitment (Contract & Flexi)",
@@ -40,7 +41,7 @@ export default function ContactForm() {
   const [result, setResult] = useState<ContactSubmissionState | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [dpdpChecked, setDpdpChecked] = useState(true);
+  const [dpdpChecked, setDpdpChecked] = useState(false);
   const [selectedTimeline, setSelectedTimeline] = useState("urgent_72h");
   const [selectedHeadcount, setSelectedHeadcount] = useState("10_50");
 
@@ -57,6 +58,22 @@ export default function ContactForm() {
   useEffect(() => {
     if (typeof window !== "undefined") {
       const params = new URLSearchParams(window.location.search);
+      const serviceParam = (params.get("service") || "").toLowerCase();
+      const cityParam = params.get("city") || "";
+
+      if (serviceParam) {
+        const matched = services.find((s) => s.toLowerCase().includes(serviceParam));
+        if (matched) {
+          setSelectedService(matched);
+          if (serviceParam.includes("trademark") || serviceParam.includes("ip")) {
+            setSelectedHeadcount("1_10");
+          }
+        }
+      }
+      if (cityParam) {
+        setOperatingCity(cityParam);
+      }
+
       setTrackingData({
         utm_source: params.get("utm_source") || "",
         utm_medium: params.get("utm_medium") || "",
@@ -89,6 +106,7 @@ export default function ContactForm() {
     formData.set("email", email);
     formData.set("phone", phone);
     formData.set("service", selectedService);
+    formData.set("city", operatingCity);
     formData.set("timeline", selectedTimeline);
     formData.set("headcount", selectedHeadcount);
     const finalMessage = message.trim() || `Mandate request for ${selectedService} across ${operatingCity || "primary hubs"} (Headcount: ${selectedHeadcount}, Timeline: ${selectedTimeline}).`;
@@ -105,10 +123,16 @@ export default function ContactForm() {
     const res = await submitContactLead(formData);
 
     setLoading(false);
-    if (res.success) {
+    if (res.success && res.saved) {
+      trackEvent("lead_submitted", {
+        channel: "direct_form",
+        service: selectedService,
+        headcount: selectedHeadcount,
+        priority: res.priorityLevel,
+      });
       setResult(res);
     } else {
-      setErrorMessage(res.error || "Submission failed. Please try again.");
+      setErrorMessage(res.error || "Submission failed. Your details are preserved — please retry or call +91 87778 64949.");
     }
   }
 
@@ -465,14 +489,23 @@ export default function ContactForm() {
 
                             <div>
                               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                                Company Name <span className="text-[#b80f68]">*</span>
+                                {selectedService.toLowerCase().includes("trademark") || selectedHeadcount === "1_10"
+                                  ? "Company / Brand Name (Optional for Individuals)"
+                                  : "Company Name "}
+                                {!(selectedService.toLowerCase().includes("trademark") || selectedHeadcount === "1_10") && (
+                                  <span className="text-[#b80f68]">*</span>
+                                )}
                               </label>
                               <input
-                                required
+                                required={!(selectedService.toLowerCase().includes("trademark") || selectedHeadcount === "1_10")}
                                 type="text"
                                 value={company}
                                 onChange={(e) => setCompany(e.target.value)}
-                                placeholder="e.g. Acme Manufacturing Ltd"
+                                placeholder={
+                                  selectedService.toLowerCase().includes("trademark")
+                                    ? "e.g. Brand / Company Name (optional)"
+                                    : "e.g. Acme Manufacturing Ltd"
+                                }
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#0284c7] focus:bg-white focus:ring-1 focus:ring-[#0284c7]/30 focus:outline-none transition-colors"
                               />
                             </div>
@@ -481,14 +514,17 @@ export default function ContactForm() {
                           <div className="grid sm:grid-cols-2 gap-4">
                             <div>
                               <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                                Corporate Work Email <span className="text-[#b80f68]">*</span>
+                                {selectedService.toLowerCase().includes("trademark") || selectedHeadcount === "1_10"
+                                  ? "Email Address"
+                                  : "Corporate Work Email"}{" "}
+                                <span className="text-[#b80f68]">*</span>
                               </label>
                               <input
                                 required
                                 type="email"
                                 value={email}
                                 onChange={(e) => setEmail(e.target.value)}
-                                placeholder="v.mehta@acme.com"
+                                placeholder="name@company.com"
                                 className="w-full rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:border-[#0284c7] focus:bg-white focus:ring-1 focus:ring-[#0284c7]/30 focus:outline-none transition-colors"
                               />
                             </div>

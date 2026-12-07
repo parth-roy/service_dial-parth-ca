@@ -33,10 +33,22 @@ export default function IPServicesLayout({
               Class Finder
             </Link>
             <Link
+              href="/ip-services/tools/fee-calculator"
+              className="hover:text-sd-pink transition-colors font-medium"
+            >
+              Fee Calculator
+            </Link>
+            <Link
               href="/ip-services/tools/status-check"
               className="hover:text-sd-pink transition-colors font-medium"
             >
               e-Register Status
+            </Link>
+            <Link
+              href="/ip-services/tools/hearing-cause-lists"
+              className="hover:text-sd-pink transition-colors font-medium hidden sm:inline"
+            >
+              Cause Lists
             </Link>
             <span className="px-2 py-0.5 rounded bg-white border border-sd-border font-mono text-[11px] text-sd-pink">
               Form TM-A ₹4,500 / ₹9,000

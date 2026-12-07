@@ -160,7 +160,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Accounts Payable (AP)",
     badge: "MSME Sec 43B(h) Compliant",
     tagline: "3-Way Matching (PO-GRN-Invoice), GSTR-2B ITC Protection & Strict 15/45-Day MSME Payables Gatekeeping",
-    metaTitle: "Accounts Payable Outsourcing & MSME 43B(h) Services | Service Dial",
+    metaTitle: "Accounts Payable Outsourcing & MSME 43B(h) Services",
     metaDescription: "Outsourced accounts payable processing with automated 3-way matching, GSTR-2B ITC reconciliation, and strict MSME 43B(h) 15/45-day payment scheduling to prevent tax disallowances.",
     blufSummary: "Service Dial transforms enterprise accounts payable into a high-precision, fraud-resistant operation. We handle digital invoice ingestion, rigorous 3-way matching (PO vs. GRN vs. Vendor Invoice), GSTR-2B input tax credit validation, vendor dispute management, and strict Section 43B(h) MSME payment scheduling to guarantee zero income tax disallowances.",
     regulatoryFramework: [
@@ -223,7 +223,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Accounts Receivable (AR)",
     badge: "Order-to-Cash (O2C)",
     tagline: "Accelerating Cash Flow, DSO Compression, Billing Automation & Structured Dispute Resolution",
-    metaTitle: "Accounts Receivable & DSO Credit Control Services | Service Dial",
+    metaTitle: "Accounts Receivable & DSO Credit Control Services",
     metaDescription: "Accelerate B2B cash collections and compress Days Sales Outstanding (DSO) by 25-40%. Systematic billing, automated dunning, customer reconciliations, and dispute resolution.",
     blufSummary: "Service Dial's Order-to-Cash (O2C) practice compresses Days Sales Outstanding (DSO) and unlocks locked working capital. We execute customer credit vetting, error-free automated e-invoicing, structured multi-channel dunning, ledger reconciliations, and proactive dispute tracking to accelerate operating cash flow.",
     regulatoryFramework: [
@@ -286,7 +286,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Record to Report (R2R)",
     badge: "Day 3–5 Period Close",
     tagline: "Rapid Month-End Financial Closing, General Ledger Substantiation, Intercompany Elimination & Board MIS",
-    metaTitle: "Record to Report (R2R) Services | Rapid Month-End Close | Service Dial",
+    metaTitle: "Record to Report (R2R) Services | Rapid Month-End Close",
     metaDescription: "Accelerate financial closing from 20 days down to Day 3-5. Complete General Ledger substantiation, intercompany eliminations, Ind AS accounting, and management MIS.",
     blufSummary: "Service Dial's Record-to-Report (R2R) practice accelerates corporate financial close cycles from typical 15–20 day delays down to Day 3 to 5 business day rapid closes. We handle journal entry controls, fixed asset and lease accounting, intercompany reconciliations, balance sheet account substantiations, and executive MIS reporting.",
     regulatoryFramework: [
@@ -349,7 +349,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Cost Audit & Analysis",
     badge: "Companies Act Sec 148",
     tagline: "Form CRA-1 Cost Records, CRA-3 Statutory Cost Audit, BOM Variances & Factory Unit Cost Optimization",
-    metaTitle: "Cost Audit & Variance Analysis | Section 148 CRA-1 & CRA-3 | Service Dial",
+    metaTitle: "Cost Audit & Variance Analysis | Section 148 CRA-1 & CRA-3",
     metaDescription: "Statutory cost audit compliance under Section 148, CRA-1 cost records maintenance, CRA-3 audit filing, and industrial standard costing variance analysis by certified CMAs.",
     blufSummary: "Service Dial's certified Cost and Management Accountants (CMAs) design, maintain, and audit statutory cost accounting records under Companies Act Section 148. We construct product-wise Bill of Materials (BOM) cost sheets, perform factory capacity utilization audits, analyze direct material/labor variances, and optimize manufacturing unit production costs.",
     regulatoryFramework: [
@@ -412,7 +412,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "IFC & Finance SOPs",
     badge: "Companies Act Sec 134(5)(e)",
     tagline: "Risk Control Matrices (RCM), Enterprise SOP Drafting, Maker-Checker Governance & Process Walkthroughs",
-    metaTitle: "Internal Financial Controls (IFC) & SOP Design | Service Dial",
+    metaTitle: "Internal Financial Controls (IFC) & SOP Design",
     metaDescription: "Design, document, and test Internal Financial Controls (IFC) under Section 134(5)(e) and Section 143(3)(i). Complete Risk Control Matrices (RCM) and finance SOP manuals.",
     blufSummary: "Service Dial builds robust, audit-proof Internal Financial Controls (IFC) frameworks and operational Standard Operating Procedures (SOPs). We construct granular Risk Control Matrices (RCMs), segregate conflicting maker-checker responsibilities, test operating control effectiveness, and guarantee clean IFC audit reporting under Companies Act Section 143(3)(i).",
     regulatoryFramework: [
@@ -475,7 +475,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Virtual CFO",
     badge: "Executive Financial Leadership",
     tagline: "Dynamic Cash Forecasting, Working Capital Management, Banking Consortium Reviews & Board Advisory",
-    metaTitle: "Virtual CFO & Financial Controller Services India | Service Dial",
+    metaTitle: "Virtual CFO & Financial Controller Services India",
     metaDescription: "Senior Virtual CFO and Financial Controller services by practicing CMAs and CAs. Strategic cash runway modeling, banking renewals, ERP implementation, and Board MIS.",
     blufSummary: "Service Dial delivers seasoned Virtual CFO and Financial Controller leadership on a flexible, high-impact retainer model. Led by certified CMAs and CAs, we oversee banking consortium renewals, structure 13-week rolling cash flow forecasts, optimize working capital cycles, lead ERP governance, and guide founders and boards on capital allocation.",
     regulatoryFramework: [
@@ -539,7 +539,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Managed Payroll",
     badge: "99.99% Accuracy SLA",
     tagline: "End-to-End Gross-to-Net Computation, Reimbursements, Tax Withholding & Multi-State Banking Payouts",
-    metaTitle: "Managed Payroll Outsourcing Services India | Service Dial",
+    metaTitle: "Managed Payroll Outsourcing Services India",
     metaDescription: "End-to-end enterprise payroll outsourcing for 50 to 50,000+ employees. 100% error-free gross-to-net computation, direct bank salary uploads, and statutory compliance.",
     blufSummary: "Service Dial executes end-to-end payroll processing for multi-location corporate and industrial workforces across India. We compute gross-to-net salaries, administer flexible benefit plans (FBP), verify tax exemption proofs, process Full & Final (FnF) settlements, and generate automated bank transfer files with a documented 99.99% calculation accuracy SLA.",
     regulatoryFramework: [
@@ -602,7 +602,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Statutory Compliance",
     badge: "Pan-India Compliance",
     tagline: "EPFO Wage Restructuring, Pan-India Multi-State Professional Tax Matrix & Multi-State LWF Returns",
-    metaTitle: "Pan-India Statutory Payroll Compliance | EPFO, ESIC & Multi-State PT | Service Dial",
+    metaTitle: "Pan-India Statutory Payroll Compliance | EPFO, ESIC & Multi-State PT",
     metaDescription: "100% statutory payroll compliance across 28 States & 8 UTs. EPFO wage ceiling transition, multi-state Professional Tax deduction (Karnataka, Maharashtra, Gujarat, Telangana, TN, WB), ESIC, and bi-annual LWF filings.",
     blufSummary: "Service Dial delivers comprehensive multi-state statutory payroll governance shielding corporate employers from penalties and labor tribunal disputes. We manage unified pan-India filings including EPFO ECR generation, ESIC monthly contributions, state-by-state Professional Tax deductions across 28 states (incorporating Karnataka 2023 amendments, Maharashtra women exemptions, and Odisha PT abolition), and state Labour Welfare Fund returns.",
     regulatoryFramework: [
@@ -665,7 +665,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Cloud HRMS Software",
     badge: "SaaS Enterprise HRMS",
     tagline: "Mobile Employee Self-Service (ESS), Geofenced Punching, Leave Workflows & Automated Shift Rosters",
-    metaTitle: "Cloud HRMS Software & Biometric Integration | Service Dial",
+    metaTitle: "Cloud HRMS Software & Biometric Integration",
     metaDescription: "Enterprise cloud HRMS software with geofenced mobile punching, biometric hardware sync, automated shift rostering, leave workflows, and digital pay slip access.",
     blufSummary: "Service Dial provides a modern, fully-integrated Cloud HRMS platform designed for corporate and frontline manufacturing workforces. Features include geofenced mobile clock-in/out, direct biometric device synchronization, automated multi-shift rostering, paperless leave and expense approvals, and real-time attendance analytics directly connected to payroll computation.",
     regulatoryFramework: [
@@ -728,7 +728,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Executive & Expat Payroll",
     badge: "100% Confidential CXO",
     tagline: "Discreet Leadership Compensation, Shadow Payroll, Tax Equalization & Cross-Border DTAA Advisory",
-    metaTitle: "Executive & Expatriate Payroll Services India | Service Dial",
+    metaTitle: "Executive & Expatriate Payroll Services India",
     metaDescription: "Discreet confidential payroll for CXOs, board members, and foreign expatriates. Shadow payroll, tax equalization, ESOP valuation, and cross-border DTAA compliance.",
     blufSummary: "Service Dial delivers specialized, ultra-confidential payroll management for board executives, corporate CXOs, and foreign expatriates working in India. We operate outside standard internal HR visibility, providing encrypted salary disbursements, multi-currency shadow payroll, tax equalization under Double Taxation Avoidance Agreements (DTAA), and perquisite valuations.",
     regulatoryFramework: [
@@ -791,7 +791,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Industrial Overtime Audit",
     badge: "Factories Act Sec 59",
     tagline: "Double-Rate Overtime Computation, Shift Balancing, Ghost Hour Elimination & Inspectorate Audit Packs",
-    metaTitle: "Industrial Shift & Factories Act Overtime Management | Service Dial",
+    metaTitle: "Industrial Shift & Factories Act Overtime Management",
     metaDescription: "Factories Act Section 59 double-rate overtime auditing, industrial shift balancing, ghost hour fraud elimination, and inspection-ready muster roll maintenance.",
     blufSummary: "Service Dial manages complex industrial time-tracking, shift rosters, and overtime calculations for manufacturing plants, assembly units, and heavy engineering facilities. We audit punch records against machine running logs to eliminate phantom overtime fraud, enforce Factories Act Section 59 double-rate wage calculations, and maintain flawless statutory muster rolls.",
     regulatoryFramework: [
@@ -855,7 +855,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Flexi-Staffing & TPP",
     badge: "100% CLRA Shield",
     tagline: "Agile Temp-to-Perm Staffing, Associate Onboarding & Complete Principal Employer Indemnification",
-    metaTitle: "Third-Party Payroll (TPP) & Flexi-Staffing Services | Service Dial",
+    metaTitle: "Third-Party Payroll (TPP) & Flexi-Staffing Services",
     metaDescription: "Outsource associate staffing on Service Dial third-party payroll (TPP). 100% CLRA Form V compliance, Day-1 insurance, and zero co-employment exposure for corporates.",
     blufSummary: "Service Dial acts as the Employer of Record (EOR) for corporate and commercial associates under Third-Party Payroll (TPP). We onboard, administer, and manage flexi-staff across sales, logistics, administrative, and customer support functions, assuming 100% statutory employer responsibilities and completely shielding client organizations from co-employment liabilities.",
     regulatoryFramework: [
@@ -918,7 +918,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Industrial Plant Staffing",
     badge: "Technical Trades",
     tagline: "Certified CNC/Lathe Operators, Welders, Quality Inspectors & Warehouse Production Crews",
-    metaTitle: "Industrial Plant & Manufacturing Workforce Staffing | Service Dial",
+    metaTitle: "Industrial Plant & Manufacturing Workforce Staffing",
     metaDescription: "Deploy certified machine operators, CNC machinists, welders, and production line labor for manufacturing and engineering plants. Form 35 medical fitness and Factories Act compliant.",
     blufSummary: "Service Dial supplies specialized technical trades and machine-handling workforces to automotive, engineering, woodworking, steel, and FMCG manufacturing plants across India. From certified CNC and lathe operators to edge banding technicians, TIG/MIG welders, and quality inspectors, every associate is vetted for trade certifications, machine proficiency, and safety discipline.",
     regulatoryFramework: [
@@ -981,7 +981,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Technical & Finance Hiring",
     badge: "Domain Expert Screening",
     tagline: "Qualified CMAs, CAs, SAP Consultants, IT Developers & Senior Corporate Operations Talent",
-    metaTitle: "Corporate Technical & Financial Recruitment Agency | Service Dial",
+    metaTitle: "Corporate Technical & Financial Recruitment Agency",
     metaDescription: "Specialized recruitment for certified CMAs, CAs, SAP functional leads, software engineers, and corporate finance professionals. 24-72 hour vetted talent shortlists.",
     blufSummary: "Service Dial's corporate recruitment desk specializes in sourcing hard-to-find financial, accounting, technical, and supply chain professionals. Unlike generic headhunters, our candidates are screened by practicing CMAs and senior software architects, ensuring only technically validated, culturally aligned candidates reach hiring managers.",
     regulatoryFramework: [
@@ -1043,7 +1043,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Executive Search / CXO",
     badge: "Retained Search Only",
     tagline: "Discreet Headhunting for CFOs, Plant Heads, Chief Human Resource Officers & Vice Presidents",
-    metaTitle: "Executive Search & CXO Headhunting Services India | Service Dial",
+    metaTitle: "Executive Search & CXO Headhunting Services India",
     metaDescription: "Retained executive search and discreet CXO leadership hiring for Chief Financial Officers, Plant Directors, CHROs, and Managing Directors across India.",
     blufSummary: "Service Dial's Retained Executive Search practice partners with enterprise boards, private equity funds, and founder-led mid-market corporates to recruit transformational C-level leadership. We headhunt Chief Financial Officers (CFOs), Plant Heads, Chief Human Resource Officers (CHROs), and Country Managers through discreet, peer-to-peer executive consultation.",
     regulatoryFramework: [
@@ -1105,7 +1105,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Enterprise RPO",
     badge: "Scalable Talent Engine",
     tagline: "Dedicated On-Site & Offshore Talent Acquisition Engines for Hyper-Growth Enterprises",
-    metaTitle: "Recruitment Process Outsourcing (RPO) Services India | Service Dial",
+    metaTitle: "Recruitment Process Outsourcing (RPO) Services India",
     metaDescription: "Outsource end-to-end corporate talent acquisition with Service Dial RPO. Dedicated recruiter pods, applicant tracking systems, employer branding, and reduced cost-per-hire.",
     blufSummary: "Service Dial's Enterprise RPO deploys dedicated recruiter pods, advanced Applicant Tracking Systems (ATS), and recruitment marketing engines directly into client organizations. We manage the entire talent lifecycle—from requisition intake and talent sourcing to interview scheduling, background checks, and offer rollout—reducing cost-per-hire by up to 35% while slashing time-to-fill.",
     regulatoryFramework: [
@@ -1168,7 +1168,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "CLRA Governance",
     badge: "Principal Employer Shield",
     tagline: "Form-V Registration, Form-VI Licensing, Contractor Challan Audits & Zero Co-Employment Exposure",
-    metaTitle: "Contractor Labour (CLRA) Compliance Services | Service Dial",
+    metaTitle: "Contractor Labour (CLRA) Compliance Services",
     metaDescription: "Shield your company under Contract Labour (Regulation & Abolition) Act 1970. Form V registration, third-party vendor challan verification, and zero co-employment protection.",
     blufSummary: "Service Dial delivers comprehensive principal employer governance under the Contract Labour (Regulation & Abolition) Act 1970. We obtain and amend Principal Employer Registration Certificates (Form I), issue Form V certificates, audit third-party contractor PF/ESIC payments before bill clearance, and maintain centralized statutory registers to guarantee zero co-employment liability.",
     regulatoryFramework: [
@@ -1232,7 +1232,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Factories Act Licensing",
     badge: "Industrial Regulatory",
     tagline: "Form-2 Factory Licensing, Layout Approvals, Safety Committee Governance & Form 21 Annual Filings",
-    metaTitle: "Factories Act Licensing & Compliance Services India | Service Dial",
+    metaTitle: "Factories Act Licensing & Compliance Services India",
     metaDescription: "End-to-end Factories Act compliance: factory plan approvals, Form 2 license renewals, horsepower/manpower limit revisions, safety committee audits, and annual returns.",
     blufSummary: "Service Dial manages complete industrial regulatory compliance under The Factories Act 1948 and state factory directorates. We manage plant architectural plan approvals, Form-2 factory license grants and annual renewals, horse power/headcount expansion endorsements, safety committee governance, hazardous process disclosures, and statutory annual return filings (Form 21/22).",
     regulatoryFramework: [
@@ -1296,7 +1296,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "GST Compliance & 9/9C",
     badge: "Tax Optimization",
     tagline: "Eliminate Input Tax Credit (ITC) Blockage, Automated 2B Triangulation, GSTR-1/3B & Annual 9/9C Working Papers",
-    metaTitle: "Corporate GST Compliance & Annual 9/9C Audit Services | Service Dial",
+    metaTitle: "Corporate GST Compliance & Annual 9/9C Audit Services",
     metaDescription: "Stop ITC leakage with automated GSTR-2B triangulation. Monthly GSTR-1 & 3B filings, Section 16(4) compliance, and certified Annual Return GSTR-9 and GSTR-9C audits.",
     blufSummary: "Service Dial delivers enterprise-grade Goods and Services Tax (GST) compliance, litigation management, and audit reconciliation. We execute automated GSTR-2B vs. Purchase Register reconciliations to stop ITC leakage, file error-free monthly GSTR-1 and GSTR-3B returns, manage e-invoicing and e-way bill lifecycles, and prepare certified Annual Returns in Form GSTR-9 and Reconciliation Statements in GSTR-9C.",
     regulatoryFramework: [
@@ -1359,7 +1359,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "TDS / TCS Compliance",
     badge: "Direct Tax Governance",
     tagline: "Quarterly 24Q/26Q e-Filing, Section 194C/194J Audits, TRACES Default Resolution & Instant Form 16/16A",
-    metaTitle: "Corporate TDS/TCS Compliance & 24Q/26Q Filing Services | Service Dial",
+    metaTitle: "Corporate TDS/TCS Compliance & 24Q/26Q Filing Services",
     metaDescription: "Corporate TDS & TCS compliance: quarterly 24Q and 26Q e-filing, Section 194C contractor withholding audits, TRACES default clearance, and digitally signed Form 16/16A.",
     blufSummary: "Service Dial manages end-to-end Tax Deducted at Source (TDS) and Tax Collected at Source (TCS) operations for corporate entities. We execute precise withholding under Section 192 (salaries), 194C (contractors), 194J (professional fees), 194I (rent), and 194Q (goods purchases), prepare quarterly 24Q, 26Q, and 27Q e-returns, resolve TRACES demand notices, and issue digitally signed Form 16/16A certificates.",
     regulatoryFramework: [
@@ -1422,7 +1422,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "POSH Compliance",
     badge: "Workplace Governance",
     tagline: "Internal Committee (IC) Constitution, External Member Empanelling, Sensitivity Workshops & Annual Reporting",
-    metaTitle: "Corporate POSH Compliance & External Member Services | Service Dial",
+    metaTitle: "Corporate POSH Compliance & External Member Services",
     metaDescription: "100% legal compliance under POSH Act 2013: Internal Committee (IC) constitution, certified external members, employee sensitization training, and District Officer annual filings.",
     blufSummary: "Service Dial delivers complete workplace compliance under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act 2013. We author customized organizational POSH policies, empanel certified independent External Members on your Internal Committee (IC), conduct employee and manager sensitization workshops, and file the statutory Annual Compliance Report with the District Officer.",
     regulatoryFramework: [
@@ -1485,7 +1485,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Labour Law Advisory",
     badge: "Multi-State Advisory",
     tagline: "Minimum Wage Gazette Tracking Across 28 States, Shops & Establishments, Domestic Inquiries & Union Mitigation",
-    metaTitle: "Pan-India Labour Law Advisory & Industrial Relations | Service Dial",
+    metaTitle: "Pan-India Labour Law Advisory & Industrial Relations",
     metaDescription: "Comprehensive multi-state labor law advisory across 28 states & 8 UTs. Bi-annual minimum wage gazette tracking, employment contracts, domestic inquiries, and labor audit defense.",
     blufSummary: "Service Dial provides continuous, multi-state labor law advisory and industrial relations representation across 28 Indian states and 8 union territories. We track biannual minimum wage gazette updates, draft watertight executive employment agreements and non-compete clauses, advise on workforce restructuring, conduct formal domestic disciplinary inquiries, and represent employers during labor enforcement proceedings.",
     regulatoryFramework: [
@@ -1548,7 +1548,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Municipal Trade Licenses",
     badge: "Urban Civic Compliance",
     tagline: "BBMP, BMC, GHMC, MCD, GCC, KMC Trade Licenses, Health Trade Permits & D&O Operating Clearances",
-    metaTitle: "Municipal Trade License Registration & Health Permits Pan-India | Service Dial",
+    metaTitle: "Municipal Trade License Registration & Health Permits Pan-India",
     metaDescription: "End-to-end Municipal Trade License procurement across Tier 1, 2, and 3 cities. BBMP Sec 305, BMC Sec 394, GHMC Sec 521, MCD Sec 417, Health Trade licenses, and D&O storage permits.",
     blufSummary: "Service Dial procures and manages statutory Municipal Trade Licenses, Health Trade Permits, and Dangerous & Offensive (D&O) storage clearances across 15+ metropolitan corporations (BBMP, BMC, GHMC, MCD, GCC, KMC, PMC, AMC). We handle property tax PID mapping, fire setback validations, public health sanitary scrutiny, and annual online renewals to prevent premises sealing and utility disconnections.",
     regulatoryFramework: [
@@ -1612,7 +1612,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Shops & Establishments",
     badge: "Commercial Labour Law",
     tagline: "<10 Employees Simplified Intimation vs 10+ Employees Full Registration, Registers & Annual Returns",
-    metaTitle: "Shops & Establishments Act (Gumasta) Compliance Pan-India | Service Dial",
+    metaTitle: "Shops & Establishments Act (Gumasta) Compliance Pan-India",
     metaDescription: "Pan-India Shops & Commercial Establishments Act registration and compliance. Dual-tier system (<10 intimation vs 10+ full registration), Form B/C certificates, overtime registers, and female night shift safety.",
     blufSummary: "Service Dial manages end-to-end Shops and Commercial Establishments Act compliance across all 28 states and UTs. We navigate the dual-tier regulatory framework—executing instant Form F/D online intimations for micro-offices (<10 workers) with lifetime validity, and securing full Form B/C registration certificates, overtime register maintenance, POSH committee alignment, and female worker night-shift transport clearances for large enterprise workforces (10+ workers).",
     regulatoryFramework: [
@@ -1676,7 +1676,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Factory Plan Approvals",
     badge: "Industrial Architecture",
     tagline: "Form 1 Blueprint Approvals, Form 1A Structural Stability, DISH Liaison & Section 6 Sanctions",
-    metaTitle: "Factories Act Plan Approval (Form 1) & DISH Clearances | Service Dial",
+    metaTitle: "Factories Act Plan Approval (Form 1) & DISH Clearances",
     metaDescription: "Factory architectural blueprint approvals under Section 6 of Factories Act 1948. Form 1 sanction from Chief Inspector of Factories (DISH), Form 1A structural stability certificates, and hazard process layout clearance.",
     blufSummary: "Service Dial manages end-to-end industrial architecture and plant layout approvals under Section 6 of The Factories Act 1948. We prepare and submit Form 1 applications to State Directorates of Industrial Safety & Health (DISH), liaise with Chief Inspectors of Factories, coordinate Chartered Structural Stability Certificates (Form 1A/1B), and ensure full compliance for emergency exits, machine clearances, natural ventilation, and hazardous containment before civil construction commences.",
     regulatoryFramework: [
@@ -1740,7 +1740,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Pollution Control (SPCB)",
     badge: "Environmental Regulatory",
     tagline: "Red, Orange, Green & White CPCB Classification, Water & Air Acts Approvals & Hazardous Waste Form 1/3/4",
-    metaTitle: "SPCB Consent to Establish (CTE) & Consent to Operate (CTO) | Service Dial",
+    metaTitle: "SPCB Consent to Establish (CTE) & Consent to Operate (CTO)",
     metaDescription: "End-to-end State Pollution Control Board environmental clearances. CPCB Red, Orange, Green categorization, Consent to Establish (CTE), Consent to Operate (CTO), ETP/STP design, and hazardous waste manifests.",
     blufSummary: "Service Dial manages industrial environmental governance under the Water Act 1974 and Air Act 1981 across State Pollution Control Boards (MPCB, KSPCB, TNPCB, GPCB, HSPCB, UPPCB, OSPCB). We manage environmental audits across CPCB Red, Orange, Green, and White categories, securing pre-construction Consent to Establish (CTE), pre-commissioning Consent to Operate (CTO), ETP/STP design adequacy verifications, continuous emission monitoring (OCEMS) alignments, and hazardous waste authorizations.",
     regulatoryFramework: [
@@ -1804,7 +1804,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Contractor CLRA Licensing",
     badge: "Staffing Vendor Desk",
     tagline: "Form IV Contractor License, Form V Authentication, Security Deposits & Form XXIV Returns",
-    metaTitle: "Contractor CLRA Licensing Services (Form IV) Pan-India | Service Dial",
+    metaTitle: "Contractor CLRA Licensing Services (Form IV) Pan-India",
     metaDescription: "Dedicated CLRA licensing desk for staffing agencies, security contractors, and facility vendors. Form IV license applications, Form V coordination, security deposit calculations, and Form XXIV returns.",
     blufSummary: "Service Dial operates a dedicated Contractor CLRA Licensing Desk empowering staffing agencies, engineering contractors, security agencies, and facility vendors to obtain and maintain valid Section 12 Contractor Licenses across all Indian states. We manage the entire lifecycle: securing Form V certificates from Principal Employers, calculating treasury fees and refundable security deposits, obtaining Form VI licenses, and submitting mandatory Form XXIV half-yearly returns.",
     regulatoryFramework: [
@@ -1868,7 +1868,7 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
     shortTitle: "Fire Safety NOC",
     badge: "Life Safety & Infrastructure",
     tagline: "Provisional Fire NOC, Final Fire Safety Certificate (FSC), Hydrant Audits & Bi-Annual Form B",
-    metaTitle: "Fire Safety NOC & NBC Part 4 Industrial Clearances | Service Dial",
+    metaTitle: "Fire Safety NOC & NBC Part 4 Industrial Clearances",
     metaDescription: "Comprehensive Fire Department NOC clearances for commercial offices, warehouses, and industrial plants. NBC 2016 Part 4 compliance, Provisional Fire NOC, Final FSC, and bi-annual Form B maintenance audits.",
     blufSummary: "Service Dial delivers complete Fire and Life Safety NOC compliance under State Fire Prevention Acts and the National Building Code (NBC 2016 Part 4). We manage architectural plan vetting for Provisional Fire NOCs (ensuring 6m fire tender access setbacks and evacuation stairwell capacities), oversee active firefighting equipment testing (hydrants, automatic sprinklers, underground static tanks, fire pumps), procure Final Fire Safety Certificates (FSC), and manage bi-annual Form B maintenance audits.",
     regulatoryFramework: [

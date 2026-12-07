@@ -203,13 +203,18 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
         href: "/ip-services",
       },
       {
-        title: "CGPDTM Status Check Tool",
-        desc: "Real-time online trademark tracking, examination status, and hearing cause list lookup.",
+        title: "CGPDTM Status Check & Fee Calculator",
+        desc: "Real-time trademark e-Register tracking plus instant Form TM-A government & attorney fee estimator.",
         href: "/ip-services/tools/status-check",
       },
       {
+        title: "TM Fee & Udyam Calculator",
+        desc: "Estimate exact Form TM-A fees (₹4,500 Udyam vs ₹9,000 standard) across multiple Nice classes.",
+        href: "/ip-services/tools/fee-calculator",
+      },
+      {
         title: "Hearing Cause Lists Lookup",
-        desc: "Daily cause lists across Mumbai, Delhi, Chennai, Kolkata, and Ahmedabad registry benches.",
+        desc: "Show-Cause & TLA virtual hearing cause list lookup across Mumbai, Delhi, Chennai, Kolkata, and Ahmedabad.",
         href: "/ip-services/tools/hearing-cause-lists",
       },
       {

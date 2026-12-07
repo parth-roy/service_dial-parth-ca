@@ -11,6 +11,7 @@ import {
   STATE_MINIMUM_WAGES,
   getLocalInspectorate,
 } from "@/data/statutoryMatrix";
+import { getPriorityCityContent } from "@/data/priorityCityContent";
 
 interface CityServicePageTemplateProps {
   service: ServicePillar;
@@ -26,6 +27,7 @@ export default function CityServicePageTemplate({
   const lwfRule = PAN_INDIA_LWF_RULES[city.stateSlug];
   const minWageRule = STATE_MINIMUM_WAGES[city.stateSlug];
   const inspectorate = getLocalInspectorate(city.slug);
+  const priorityCity = getPriorityCityContent(service.slug, city.slug);
 
   // Dynamic service-calibrated compliance nuance
   const serviceComplianceNuance = (() => {
@@ -45,9 +47,11 @@ export default function CityServicePageTemplate({
   })();
 
   // Prepare localized BLUF string
-  const blufAnswer = service.blufSummaryTemplate
-    .replace("{city}", city.name)
-    .replace("{state}", city.state);
+  const blufAnswer =
+    priorityCity?.headlineBluf ||
+    service.blufSummaryTemplate
+      .replace("{city}", city.name)
+      .replace("{state}", city.state);
 
   // 5-Column Statutory Non-Compliance Penalty Matrix tailored to the practice desk
   const penaltyMatrix = (() => {
@@ -374,7 +378,7 @@ export default function CityServicePageTemplate({
   })();
 
   // 4 Strictly Domain-Isolated Technical FAQ Suites (8 Deep Questions Per Pillar)
-  const deepFaqs = (() => {
+  const baseFaqs = (() => {
     if (service.slug === "hrms-and-payroll") {
       return [
         {
@@ -532,6 +536,10 @@ export default function CityServicePageTemplate({
     ];
   })();
 
+  const deepFaqs = priorityCity
+    ? [...priorityCity.localFaqs, ...baseFaqs.slice(0, 5)]
+    : baseFaqs;
+
   // Other services in the same city (Lateral linking)
   const otherServices = Object.values(SERVICES_CATALOG).filter(
     (s) => s.slug !== service.slug
@@ -655,16 +663,31 @@ export default function CityServicePageTemplate({
                 </div>
 
                 <h1 className="font-outfit text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 leading-[1.1] mb-5">
-                  {service.slug === "hrms-and-payroll"
-                    ? "Payroll Software & Managed Services "
-                    : service.slug === "compliance-services"
-                    ? "Vendor Compliance & Statutory Advisory "
-                    : service.slug === "staffing-and-recruitment"
-                    ? "Regulatory Staffing & Manpower Solutions "
-                    : `Specialized ${service.name} `}
-                  <span className="bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] bg-clip-text text-transparent">
-                    in {city.name}.
-                  </span>
+                  {priorityCity ? (
+                    <>
+                      {service.slug === "compliance-services"
+                        ? "Labour Law & Statutory Compliance "
+                        : service.slug === "hrms-and-payroll"
+                        ? "Payroll Outsourcing & Compliance "
+                        : `${service.name} `}
+                      <span className="bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] bg-clip-text text-transparent">
+                        {`in ${city.name}`}
+                      </span>
+                    </>
+                  ) : (
+                    <>
+                      {service.slug === "hrms-and-payroll"
+                        ? "Payroll Software & Managed Services "
+                        : service.slug === "compliance-services"
+                        ? "Vendor Compliance & Statutory Advisory "
+                        : service.slug === "staffing-and-recruitment"
+                        ? "Regulatory Staffing & Manpower Solutions "
+                        : `Specialized ${service.name} `}
+                      <span className="bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] bg-clip-text text-transparent">
+                        {`in ${city.name}`}
+                      </span>
+                    </>
+                  )}
                 </h1>
 
                 <p className="font-sans text-base sm:text-lg text-slate-600 leading-relaxed max-w-3xl mb-6">
@@ -703,10 +726,10 @@ export default function CityServicePageTemplate({
 
                 <div className="mt-8 flex flex-wrap items-center gap-4">
                   <Link
-                    href="/contact"
+                    href={`/contact?service=${encodeURIComponent(service.slug)}&city=${encodeURIComponent(city.name)}`}
                     className="inline-flex items-center justify-center rounded-xl px-7 py-3.5 text-xs sm:text-sm font-bold bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] hover:opacity-95 text-white shadow-md transition-all active:scale-95"
                   >
-                    Schedule {service.shortName} Consultation in {city.name} →
+                    {priorityCity ? `${priorityCity.leadCta} →` : `Schedule ${service.shortName} Consultation in ${city.name} →`}
                   </Link>
                   <Link
                     href={`/locations/${city.stateSlug}`}
@@ -718,6 +741,104 @@ export default function CityServicePageTemplate({
               </div>
             </ScrollReveal>
           </section>
+
+          {/* ── PRIORITY MARKET STATUTORY & PRACTITIONER DESK (WHERE CONFIGURED) ── */}
+          {priorityCity && (
+            <section className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 lg:p-10 shadow-xs space-y-8">
+              <div className="max-w-4xl">
+                <span className="inline-block px-3 py-1 rounded-full bg-[#b80f68]/10 text-[#b80f68] text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                  {priorityCity.badge}
+                </span>
+                <h2 className="font-outfit text-2xl sm:text-3xl font-black text-slate-900">
+                  {priorityCity.localDeskTitle}
+                </h2>
+                <p className="mt-3 text-sm sm:text-base text-slate-600 leading-relaxed">
+                  {priorityCity.localDeskSummary}
+                </p>
+              </div>
+
+              {/* Practical Field Audit / Handover Walkthrough */}
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6">
+                <p className="text-xs font-mono font-bold uppercase tracking-wider text-amber-900 mb-1.5">
+                  {priorityCity.fieldExampleLabel}
+                </p>
+                <p className="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                  {priorityCity.fieldExampleText}
+                </p>
+              </div>
+
+              {/* Local Statutory Checklist Matrix */}
+              <div>
+                <h3 className="font-outfit text-lg sm:text-xl font-bold text-slate-900 mb-4">
+                  {priorityCity.checklistTitle}
+                </h3>
+                <div className="overflow-x-auto border border-slate-200 rounded-2xl">
+                  <table className="w-full text-left text-xs sm:text-sm border-collapse">
+                    <thead>
+                      <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 text-xs uppercase font-bold">
+                        <th className="py-3 px-4">Filing / Requirement</th>
+                        <th className="py-3 px-4">Competent Authority</th>
+                        <th className="py-3 px-4">Due Date / Statutory Rule</th>
+                        <th className="py-3 px-4">Practitioner Field Note</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-100">
+                      {priorityCity.checklistRows.map((row) => (
+                        <tr key={row.filing} className="hover:bg-slate-50/50 align-top">
+                          <td className="py-3.5 px-4 font-bold text-slate-900">{row.filing}</td>
+                          <td className="py-3.5 px-4 text-slate-700">{row.authority}</td>
+                          <td className="py-3.5 px-4 font-mono text-xs text-[#b80f68] font-semibold">
+                            {row.scheduleOrRule}
+                          </td>
+                          <td className="py-3.5 px-4 text-slate-600 leading-relaxed">
+                            {row.practitionerNote}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              {/* State-Specific PT Slab Table (Chennai / Hyderabad / Kolkata) */}
+              {priorityCity.ptSlabs && priorityCity.ptSlabs.length > 0 && (
+                <div className="rounded-2xl border border-slate-200 bg-slate-50/60 p-5 sm:p-6">
+                  <h3 className="font-outfit text-base sm:text-lg font-bold text-slate-900 mb-3">
+                    {priorityCity.ptSlabsTitle}
+                  </h3>
+                  <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs">
+                    {priorityCity.ptSlabs.map((item) => (
+                      <div
+                        key={item.slab}
+                        className="bg-white border border-slate-200 rounded-xl p-3 flex items-center justify-between gap-2"
+                      >
+                        <span className="text-slate-700 font-medium">{item.slab}</span>
+                        <span className="font-mono font-bold text-slate-900 shrink-0">
+                          {item.deduction}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* Contextual Calculators & Resource Links */}
+              <div className="pt-2 flex flex-wrap items-center gap-2.5 text-xs">
+                <span className="font-bold text-slate-500 uppercase tracking-wider mr-1">
+                  Related Resources:
+                </span>
+                {priorityCity.relatedLinks.map((lnk) => (
+                  <Link
+                    key={lnk.href}
+                    href={lnk.href}
+                    className="px-3.5 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:border-[#b80f68] hover:text-[#b80f68] text-slate-800 font-semibold transition-colors"
+                  >
+                    {lnk.label} →
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* ── SECTION 2: REGIONAL INDUSTRIAL CORRIDOR INTELLIGENCE ── */}
           <section>
@@ -1173,8 +1294,8 @@ export default function CityServicePageTemplate({
               <div className="lg:col-span-6">
                 <CalculatorQuickLeadForm
                   service={service.name}
-                  heading={`Request ${service.shortName} Proposal in ${city.name}`}
-                  ctaLabel={`Get ${city.name} Proposal & Callback`}
+                  heading={priorityCity?.leadHeading || `Request ${service.shortName} Proposal in ${city.name}`}
+                  ctaLabel={priorityCity?.leadCta || `Get ${city.name} Proposal & Callback`}
                   contextSummary={`Commercial City Page Lead — Service: ${service.name} | City: ${city.name}, ${city.state}`}
                   analyticsChannel="city_service_page"
                   variant="light"

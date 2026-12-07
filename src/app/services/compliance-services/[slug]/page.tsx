@@ -8,6 +8,7 @@ import {
 } from "@/data/subservices";
 import { CITIES_DATA } from "@/data/locations";
 import { SERVICES_CATALOG } from "@/data/services";
+import { getCityServiceMetadata } from "@/lib/cityMetadata";
 
 const PILLAR = "compliance-services";
 
@@ -52,26 +53,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const city = CITIES_DATA[slug];
   const service = SERVICES_CATALOG[PILLAR];
   if (city && service) {
-    const title = `${service.name} in ${city.name}`;
-    const description = service.metaDescriptionTemplate
-      .replace("{city}", city.name)
-      .replace("{state}", city.state);
-
-    return {
-      title,
-      description,
-      alternates: {
-        canonical: `https://servicedialtm.com/services/${PILLAR}/${city.slug}`,
-      },
-      openGraph: {
-        title,
-        description,
-        url: `https://servicedialtm.com/services/${PILLAR}/${city.slug}`,
-        siteName: "Service Dial",
-        locale: "en_IN",
-        type: "website",
-      },
-    };
+    return getCityServiceMetadata(PILLAR, slug);
   }
 
   return { title: "Service Not Found" };

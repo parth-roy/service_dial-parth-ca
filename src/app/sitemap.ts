@@ -9,7 +9,7 @@ const BASE_URL = "https://servicedialtm.com";
 export const dynamic = "force-dynamic";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const currentDate = new Date();
+  const currentDate = new Date("2026-12-07T00:00:00.000Z");
 
   // Core static pages
   const corePages: MetadataRoute.Sitemap = [
@@ -224,48 +224,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${BASE_URL}/industries/healthcare-pharma`,
       lastModified: currentDate,
       changeFrequency: "weekly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ip-services`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 1.0,
-    },
-    {
-      url: `${BASE_URL}/ip-services/tools/status-check`,
-      lastModified: currentDate,
-      changeFrequency: "weekly",
-      priority: 0.9,
-    },
-    {
-      url: `${BASE_URL}/ip-services/jurisdiction/mumbai`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ip-services/jurisdiction/new-delhi`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ip-services/jurisdiction/chennai`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ip-services/jurisdiction/kolkata`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
-      priority: 0.85,
-    },
-    {
-      url: `${BASE_URL}/ip-services/jurisdiction/ahmedabad`,
-      lastModified: currentDate,
-      changeFrequency: "monthly",
       priority: 0.85,
     },
   ];

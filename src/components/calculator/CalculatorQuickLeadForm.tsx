@@ -78,7 +78,18 @@ export default function CalculatorQuickLeadForm({
           dpdpConsent: true,
         }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok || !data?.saved) {
+        setStatus({
+          type: "error",
+          message:
+            data?.error ||
+            "Could not record your request right now. Please retry or call +91 87778 64949.",
+        });
+        return;
+      }
+
       trackEvent("lead_submitted", {
         channel: analyticsChannel,
         service,
@@ -86,14 +97,14 @@ export default function CalculatorQuickLeadForm({
       });
       setStatus({
         type: "success",
-        leadId: data?.leadId || "CONFIRMED",
+        leadId: data.leadId,
         message: "Request received. Our compliance advisor will reach out within 24 hours.",
       });
       setContact("");
     } catch {
       setStatus({
         type: "error",
-        message: "Submission failed. Please call +91 87778 64949 or use WhatsApp.",
+        message: "Submission failed. Your details are still here — please retry or call +91 87778 64949.",
       });
     } finally {
       setSubmitting(false);

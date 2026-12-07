@@ -95,8 +95,12 @@ export default function TrademarkFeeCalculatorPage() {
             Official Trademark Cost &amp; Statutory Fee Calculator
           </h1>
           <p className="mt-4 text-base sm:text-lg text-slate-600 max-w-4xl leading-relaxed">
-            Calculate statutory government filing fees and professional attorney disbursements under the Trade Marks Act 1999. Includes automatic 50% fee concessions for MSME Udyam and DPIIT-recognized startups across all 45 Nice Classification classes.
+            Calculate statutory government filing fees and itemized attorney drafting disbursements under the Trade Marks Act 1999. Includes instant 50% fee concession modeling for Individuals, DPIIT Startups, and Udyam Micro/Small enterprises across single and multi-class applications.
           </p>
+
+          <div className="mt-5 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-amber-950 leading-relaxed">
+            <strong>Statutory Udyam Rule:</strong> Only registered <strong>Micro or Small</strong> Udyam entities, DPIIT Startups, and Individuals/Sole Proprietors qualify for the <strong>₹4,500/class</strong> government fee. <strong>Medium</strong> enterprises, unlisted Companies, and LLPs without a valid Micro/Small Udyam or DPIIT certificate must select the standard <strong>₹9,000/class</strong> corporate slab.
+          </div>
         </div>
 
         {/* Embedded Interactive Pricing Calculator */}
@@ -245,16 +249,36 @@ export default function TrademarkFeeCalculatorPage() {
             ))}
           </div>
 
-          <div className="mt-8 pt-6 border-t border-slate-100 flex flex-wrap gap-4 items-center justify-between">
-            <p className="text-xs text-slate-500">
-              Need assistance determining your classification before filing?
-            </p>
-            <Link
-              href="/ip-services/class-finder"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b80f68] hover:underline"
-            >
-              Explore 45 Nice Classification Classes →
-            </Link>
+          <div className="mt-8 pt-6 border-t border-slate-100 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-xs font-semibold text-slate-700">
+                Verify your Nice Class code before paying government fees:
+              </p>
+              <Link
+                href="/ip-services/class-finder"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-[#b80f68] hover:underline"
+              >
+                Open Nice Class Finder (1–45) →
+              </Link>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {[
+                { num: 30, label: "Class 30: Food, Spices & Tea" },
+                { num: 32, label: "Class 32: Packaged Water & Juices" },
+                { num: 25, label: "Class 25: Apparel & Footwear" },
+                { num: 35, label: "Class 35: Trading, Retail & B2B" },
+                { num: 41, label: "Class 41: Education & Training" },
+                { num: 42, label: "Class 42: SaaS & Software" },
+              ].map((item) => (
+                <Link
+                  key={item.num}
+                  href={`/ip-services/trademarks/class/${item.num}`}
+                  className="px-3 py-1.5 rounded-lg bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-700 hover:border-[#b80f68] hover:text-[#b80f68] transition-colors"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
           </div>
         </section>
       </div>

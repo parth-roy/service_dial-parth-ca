@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import { LeadInquiry } from "@/models/Conversion";
+import { syncLeadToGoogleSheets } from "@/lib/sheetsSync";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -19,6 +20,7 @@ export async function POST(request: NextRequest) {
       channel = "WhatsApp",
       service = "HRMS & Payroll Management",
       headcount,
+      timeline,
       message,
       sourceUrl,
       dpdpConsent = true,
@@ -31,7 +33,20 @@ export async function POST(request: NextRequest) {
     const cleanCompany = (company || companyName || "").trim();
     const cleanService = (service || "HRMS & Payroll Management").trim();
     const cleanHeadcount = (headcount || "").trim();
+    const cleanTimeline = (timeline || "Immediate").trim();
     const cleanMessage = (message || "").trim();
+
+    if (!cleanPhone && !cleanEmail) {
+      return NextResponse.json(
+        {
+          success: false,
+          saved: false,
+          error: "A valid phone number or email address is required.",
+        },
+        { status: 400 }
+      );
+    }
+
     const cleanChannel: "WhatsApp" | "Call" | "Email" | "Direct Form" =
       channel === "Call" || channel === "Phone"
         ? "Call"
@@ -79,10 +94,14 @@ export async function POST(request: NextRequest) {
     };
 
     // ── 1. Persist to MongoDB with Failover Recovery ─────────────────────────
+    let dbSaved = false;
+    let fileSaved = false;
+
     try {
       await dbConnect();
       await LeadInquiry.create(leadPayload);
-      console.log(`[Service Dial DB] Lead ${leadId} persisted to MongoDB successfully.`);
+      dbSaved = true;
+      console.log(`[Service Dial DB] Lead ${leadId} persisted to MongoDB.`);
     } catch (dbErr) {
       console.error("[Service Dial DB Error - Writing to Failover File]", dbErr);
       try {
@@ -94,67 +113,81 @@ export async function POST(request: NextRequest) {
           JSON.stringify({ ...leadPayload, recordedAt: new Date().toISOString() }) + "\n",
           "utf-8"
         );
-        console.log(`[Service Dial DB] Lead ${leadId} archived to local failover queue.`);
+        fileSaved = true;
+        console.log(`[Service Dial Failover] Lead ${leadId} archived locally.`);
       } catch (fileErr) {
         console.error("[Service Dial Failover File Write Error]", fileErr);
       }
     }
 
-    // ── 2. Sync to Google Sheets Webhook (Non-blocking) ──────────────────────
-    const webhookUrl = process.env.GOOGLE_SHEETS_WEBHOOK_URL;
-    if (webhookUrl && webhookUrl.startsWith("http")) {
-      const targetSheet =
-        cleanChannel === "Call"
-          ? "Call_Leads"
-          : cleanChannel === "Email"
-          ? "Email_Leads"
-          : "WhatsApp_Leads";
+    // ── 2. Explicit 4-Channel Google Sheets Routing + Retry Verification ─────
+    const targetSheet =
+      cleanChannel === "Direct Form"
+        ? "Website_Form_Leads"
+        : cleanChannel === "Call"
+        ? "Call_Leads"
+        : cleanChannel === "Email"
+        ? "Email_Leads"
+        : "WhatsApp_Leads";
 
-      const sheetsPayload = {
-        sheet: targetSheet,
+    const sheetResult = await syncLeadToGoogleSheets({
+      sheet: targetSheet,
+      leadId,
+      channel: cleanChannel,
+      name: cleanName,
+      phone: cleanPhone,
+      email: cleanEmail,
+      company: cleanCompany,
+      service: cleanService,
+      timeline: cleanTimeline,
+      headcount: cleanHeadcount,
+      priority: "STANDARD_ENTERPRISE",
+      message: cleanMessage,
+      sourceUrl: sourceUrl || "https://servicedialtm.com",
+      dpdpConsent: Boolean(dpdpConsent),
+    });
+
+    const durablySaved = dbSaved || fileSaved || sheetResult.ok;
+
+    if (!durablySaved) {
+      console.error("[CRITICAL: Lead persistence failed across DB, failover file, and Sheets]", {
         leadId,
         channel: cleanChannel,
-        name: cleanName,
-        phone: cleanPhone,
-        email: cleanEmail,
-        company: cleanCompany,
-        service: cleanService,
-        headcount: cleanHeadcount,
-        message: cleanMessage,
-        sourceUrl: sourceUrl || "https://servicedialtm.com",
-        dpdpConsent: Boolean(dpdpConsent),
-      };
-
-      // Non-blocking fetch with 5s timeout
-      fetch(webhookUrl, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(sheetsPayload),
-        signal: AbortSignal.timeout(5000),
-      })
-        .then(async (res) => {
-          if (!res.ok) {
-            console.warn(`[Google Sheets Webhook Non-200]: Status ${res.status}`);
-          }
-        })
-        .catch((sheetErr) => {
-          console.warn("[Google Sheets Webhook Sync Notice]:", sheetErr?.message || sheetErr);
-        });
+      });
+      return NextResponse.json(
+        {
+          success: false,
+          saved: false,
+          error:
+            "Unable to save your request right now. Please call +91 87778 64949 or email connect@servicedialtm.com.",
+        },
+        { status: 500 }
+      );
     }
 
     return NextResponse.json({
       success: true,
+      saved: true,
+      storage: {
+        db: dbSaved,
+        failover: fileSaved,
+        sheets: sheetResult.ok,
+        targetSheet,
+      },
       leadId,
       channel: cleanChannel,
       message: "Lead inquiry captured successfully.",
     });
-  } catch (error: any) {
-    console.error("[Lead Capture API Error - Fail-Safe Handled]:", error);
-    // Never fail the user: return failOpen so frontend dispatches to WhatsApp/Call/Mail
-    return NextResponse.json({
-      success: true,
-      failOpen: true,
-      error: error?.message || "Internal error handled with failover.",
-    });
+  } catch (error: unknown) {
+    console.error("[Lead Capture API Error]:", error);
+    return NextResponse.json(
+      {
+        success: false,
+        saved: false,
+        error:
+          "Failed to process inquiry. Please call +91 87778 64949 or email connect@servicedialtm.com.",
+      },
+      { status: 500 }
+    );
   }
 }

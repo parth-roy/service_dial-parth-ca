@@ -6,6 +6,29 @@ import ScrollReveal from "@/components/ScrollReveal";
 
 export const revalidate = 86400;
 
+const FALLBACK_JURISDICTIONS = [
+  { _id: "mumbai", officeName: "Mumbai", statesCovered: ["Maharashtra", "Madhya Pradesh", "Chhattisgarh", "Goa"] },
+  { _id: "new-delhi", officeName: "New Delhi", statesCovered: ["Delhi", "Haryana", "Punjab", "Uttar Pradesh", "Rajasthan"] },
+  { _id: "chennai", officeName: "Chennai", statesCovered: ["Tamil Nadu", "Telangana", "Andhra Pradesh", "Karnataka", "Kerala"] },
+  { _id: "kolkata", officeName: "Kolkata", statesCovered: ["West Bengal", "Bihar", "Jharkhand", "Odisha"] },
+  { _id: "ahmedabad", officeName: "Ahmedabad", statesCovered: ["Gujarat", "Dadra & Nagar Haveli", "Daman & Diu"] },
+];
+
+const FALLBACK_STATES = [
+  { name: "Maharashtra", slug: "maharashtra" },
+  { name: "West Bengal", slug: "west-bengal" },
+  { name: "Tamil Nadu", slug: "tamil-nadu" },
+  { name: "Karnataka", slug: "karnataka" },
+  { name: "Telangana", slug: "telangana" },
+  { name: "Gujarat", slug: "gujarat" },
+  { name: "Delhi", slug: "delhi" },
+  { name: "Goa", slug: "goa" },
+  { name: "Uttar Pradesh", slug: "uttar-pradesh" },
+  { name: "Rajasthan", slug: "rajasthan" },
+  { name: "Kerala", slug: "kerala" },
+  { name: "Madhya Pradesh", slug: "madhya-pradesh" },
+];
+
 export const metadata: Metadata = {
   title: "Intellectual Property & Trademark Registration Services",
   description:
@@ -23,9 +46,12 @@ export default async function IPServicesHubPage() {
     await dbConnect();
     jurisdictions = (await Jurisdiction.find({}).lean()) as any[];
     pilotStates = (await Geography.find({ level: "State" }).lean()) as any[];
-  } catch (err) {
+  } catch {
     console.warn("[IP Services Hub] DB connection fallback active");
   }
+
+  if (jurisdictions.length === 0) jurisdictions = FALLBACK_JURISDICTIONS;
+  if (pilotStates.length === 0) pilotStates = FALLBACK_STATES;
 
   return (
     <div className="relative min-h-screen bg-[#F8F9FA] text-slate-900 overflow-hidden">
@@ -76,7 +102,7 @@ export default async function IPServicesHubPage() {
                 Service Dial delivers end-to-end statutory trademark acquisition across all 45 Nice classes. From pre-filing distinctiveness audits to Section 9/11 examination defense and virtual show-cause hearings before the 5 regional Trade Marks Registry offices.
               </p>
 
-              <div className="flex flex-wrap gap-4">
+              <div className="flex flex-wrap gap-3">
                 <Link
                   href="/ip-services/class-finder"
                   className="px-6 py-3.5 bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] hover:opacity-95 text-white font-bold text-xs sm:text-sm rounded-xl shadow-md transition-all"
@@ -84,10 +110,22 @@ export default async function IPServicesHubPage() {
                   Nice Class Finder (1–45) →
                 </Link>
                 <Link
+                  href="/ip-services/tools/fee-calculator"
+                  className="px-5 py-3.5 bg-white hover:bg-slate-50 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl border border-slate-300 transition-all"
+                >
+                  TM Fee Calculator
+                </Link>
+                <Link
                   href="/ip-services/tools/status-check"
-                  className="px-6 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-all"
+                  className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-all"
                 >
                   Check Application Status
+                </Link>
+                <Link
+                  href="/ip-services/tools/hearing-cause-lists"
+                  className="px-5 py-3.5 bg-slate-100 hover:bg-slate-200 text-slate-900 font-semibold text-xs sm:text-sm rounded-xl border border-slate-200 transition-all"
+                >
+                  Hearing Cause Lists
                 </Link>
               </div>
             </div>
@@ -127,7 +165,7 @@ export default async function IPServicesHubPage() {
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-100">
                   <Link
-                    href="/ip-services/trademarks/registration/maharashtra/mumbai"
+                    href="/ip-services/trademarks/registration/maharashtra"
                     className="text-xs font-bold text-[#b80f68] group-hover:text-slate-900 transition-colors flex items-center gap-1.5"
                   >
                     <span>Explore Registration</span>
@@ -153,7 +191,7 @@ export default async function IPServicesHubPage() {
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-100">
                   <Link
-                    href="/ip-services/trademarks/renewal/maharashtra/mumbai"
+                    href="/ip-services/trademarks/renewal/maharashtra"
                     className="text-xs font-bold text-[#b80f68] group-hover:text-slate-900 transition-colors flex items-center gap-1.5"
                   >
                     <span>Explore Renewal</span>
@@ -179,7 +217,7 @@ export default async function IPServicesHubPage() {
                 </div>
                 <div className="mt-6 pt-4 border-t border-slate-100">
                   <Link
-                    href="/ip-services/trademarks/objection-sec9/maharashtra/mumbai"
+                    href="/ip-services/trademarks/objection-sec9/maharashtra"
                     className="text-xs font-bold text-[#b80f68] group-hover:text-slate-900 transition-colors flex items-center gap-1.5"
                   >
                     <span>Explore Objection Replies</span>
@@ -214,7 +252,7 @@ export default async function IPServicesHubPage() {
                   const slug = j.officeName.toLowerCase().replace(/\s+/g, "-");
                   return (
                     <Link
-                      key={j._id}
+                      key={j._id || slug}
                       href={`/ip-services/jurisdiction/${slug}`}
                       className="p-4 rounded-2xl bg-slate-50 border border-slate-200 hover:border-slate-300 hover:bg-slate-100 transition-all group"
                     >
@@ -223,7 +261,7 @@ export default async function IPServicesHubPage() {
                         {j.officeName}
                       </h4>
                       <p className="font-sans text-[11px] text-slate-500 mt-1.5 line-clamp-2">
-                        {j.statesCovered.slice(0, 3).join(", ")}...
+                        {(j.statesCovered || []).slice(0, 3).join(", ")}...
                       </p>
                     </Link>
                   );
@@ -281,7 +319,7 @@ export default async function IPServicesHubPage() {
                 </p>
               </div>
               <Link
-                href="/contact"
+                href="/contact?service=trademark"
                 className="inline-flex shrink-0 items-center justify-center rounded-xl px-7 py-3.5 text-xs sm:text-sm font-bold bg-gradient-to-r from-[#b80f68] via-[#2e0d82] to-[#01adf7] hover:opacity-95 text-white shadow-md transition-all"
               >
                 Consult IP Attorney →

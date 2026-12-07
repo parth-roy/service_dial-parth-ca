@@ -4,6 +4,8 @@ import Link from "next/link";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import PricingCalculator from "@/components/ip/PricingCalculator";
 import WhatsAppCTA from "@/components/ip/WhatsAppCTA";
+import CalculatorQuickLeadForm from "@/components/calculator/CalculatorQuickLeadForm";
+import { NICE_CLASSES_MAP } from "@/data/niceClasses";
 import dbConnect from "@/lib/mongodb";
 import { NiceClass } from "@/models";
 
@@ -30,42 +32,42 @@ function parseStrictClassNumber(raw: string): number | null {
 
 const CLASS_META_OVERRIDES: Record<number, { title: string; description: string }> = {
   30: {
-    title: "Trademark Class 30 India: Food Products, Spices & FMCG List (2026 Fees & Class 32 Clarification)",
+    title: "Trademark Class 30 India: Spices, Tea, Food List & Class 32 Water Rule",
     description:
-      "Complete statutory Class 30 goods list in India: spices, bakery, flour, coffee, tea, confectionery. Compare Class 30 vs Class 32 for packaged drinking water. MSME fees from ₹4,500.",
+      "Check what Class 30 covers in India: spices, masala, tea, coffee, flour, bakery, honey, and namkeen. Clear Class 30 vs Class 32 packaged water rule, Sec 9/11 risks & TM-A fees from ₹4,500.",
   },
   32: {
-    title: "Trademark Class 32 India: Packaged Drinking Water, Beverages & Mineral Waters (2026)",
+    title: "Trademark Class 32 India: Packaged Drinking Water, Beverages & Juices",
     description:
       "Official Trademark Class 32 guide for packaged drinking water, mineral waters, fruit juices, and aerated beverages in India. Form TM-A e-filing fees from ₹4,500.",
   },
   25: {
-    title: "Trademark Class 25 India: Clothing, Footwear & Headgear (2026 Registration Guide)",
+    title: "Trademark Class 25 India: Clothing, Footwear & Headgear (Filing Guide)",
     description:
       "Statutory guide to Trademark Class 25 in India for apparel, garments, shoes, and fashion brands. Form TM-A e-filing fees from ₹4,500 for MSME & startups.",
   },
   41: {
-    title: "Trademark Class 41 India: Education, Training, Coaching & Entertainment Services",
+    title: "Trademark Class 41 India: Education, Coaching & Entertainment Services",
     description:
       "Register trademarks under Class 41 in India for schools, edtech, coaching institutes, media production, and events. Form TM-A filing fees from ₹4,500.",
   },
   42: {
-    title: "Trademark Class 42 India: Software, SaaS, IT, Cloud & Technical Services",
+    title: "Trademark Class 42 India: Software, SaaS, IT & Cloud Services",
     description:
       "Statutory Trademark Class 42 guide in India for software development, SaaS platforms, cloud computing, and cybersecurity. MSME e-filing from ₹4,500.",
   },
   10: {
-    title: "Trademark Class 10 India: Medical Devices, Surgical & Dental Instruments",
+    title: "Trademark Class 10 India: Medical Devices & Surgical Instruments",
     description:
       "Official Trademark Class 10 guide for medical apparatus, diagnostics, surgical instruments, and orthopedic devices in India. Form TM-A fees from ₹4,500.",
   },
   7: {
-    title: "Trademark Class 7 India: Machines, Machine Tools, Motors & Industrial Engines",
+    title: "Trademark Class 7 India: Machinery, Motors & Industrial Pumps",
     description:
       "Trademark Class 7 guide for industrial machinery, motors, pumps, and agricultural machines in India. Form TM-A fees from ₹4,500.",
   },
   26: {
-    title: "Trademark Class 26 India: Lace, Ribbons, Embroidery & Haberdashery",
+    title: "Trademark Class 26 India: Lace, Embroidery, Ribbons & Haberdashery",
     description:
       "Statutory Trademark Class 26 guide for lace, ribbons, buttons, zippers, and artificial flowers under Nice Classification in India.",
   },
@@ -79,12 +81,13 @@ export async function generateMetadata({ params }: ClassPageProps): Promise<Meta
   }
 
   const override = CLASS_META_OVERRIDES[num];
+  const fallbackRef = NICE_CLASSES_MAP[num];
   const title = override
     ? override.title
-    : `Trademark Class ${num} Registration Guide (India 2026) | Nice Classification`;
+    : `Trademark Class ${num} India: ${fallbackRef?.shortTitle || "Nice Classification"}`;
   const description = override
     ? override.description
-    : `Complete statutory guide to Trademark Class ${num} under the Nice Classification system in India. Goods/services scope, regional industry mapping, Form TM-A e-filing fees from ₹4,500.`;
+    : `Statutory guide to Trademark Class ${num} (${fallbackRef?.type || (num <= 34 ? "Goods" : "Services")}) in India: ${fallbackRef?.description || "Nice Classification"}. Form TM-A e-filing fees from ₹4,500.`;
 
   return {
     title,
@@ -98,7 +101,6 @@ export async function generateMetadata({ params }: ClassPageProps): Promise<Meta
 export default async function NiceClassPage({ params }: ClassPageProps) {
   const { classNumber } = await params;
 
-  // Redirect malformed suffixed slugs such as /class/35-2 to canonical /class/35
   const suffixedMatch = classNumber.match(/^(\d+)(?:-\d+)+$/);
   if (suffixedMatch) {
     const cleanNum = Number(suffixedMatch[1]);
@@ -112,30 +114,32 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
     notFound();
   }
 
+  const staticRef = NICE_CLASSES_MAP[num];
   let classDoc: any = null;
   try {
     await dbConnect();
     classDoc = (await NiceClass.findOne({ classNumber: num }).lean()) as any;
-  } catch (err) {
-    console.warn(`[Class ${num}] DB connection fallback active`);
+  } catch {
+    // Offline/build fallback to verified WIPO 12th Edition reference dataset
   }
 
   if (!classDoc) {
     classDoc = {
       classNumber: num,
-      category: num <= 34 ? "Goods" : "Services",
-      description: `Nice Classification Class ${num} goods and services in India. Official Form TM-A registration, objection defense under Section 9 & 11, and CGPDTM compliance.`,
-      shortDescription: `Statutory Class ${num} scope under Trade Marks Rules 2017.`,
-      examples: [`Statutory goods/services falling under International Nice Class ${num}`],
-      commonDisputes: [`Section 9 absolute grounds of distinctiveness`, `Section 11 prior existing registered marks`],
-      industryTags: ["Manufacturing", "Enterprise Services", "Commercial Trading", "Consumer Goods"],
+      type: staticRef?.type || (num <= 34 ? "Goods" : "Services"),
+      shortTitle: staticRef?.shortTitle || `Class ${num}`,
+      description:
+        staticRef?.description ||
+        `Nice Classification Class ${num} goods and services in India under the Trade Marks Rules 2017.`,
+      examples: staticRef?.examples || [`Goods/services covered under International Nice Class ${num}`],
+      industryTags: staticRef?.industryTags || ["Commercial Trading", "Enterprise Services"],
     };
   }
 
+  const resolvedType = classDoc.type || classDoc.category || (num <= 34 ? "Goods" : "Services");
   const prevClass = num > 1 ? num - 1 : 45;
   const nextClass = num < 45 ? num + 1 : 1;
 
-  // Recommended paired classes logic
   const pairedClasses: number[] = [];
   if (num === 25) pairedClasses.push(24, 35, 18);
   else if (num === 9) pairedClasses.push(42, 35, 38);
@@ -144,6 +148,7 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
   else if (num === 42) pairedClasses.push(9, 35, 41);
   else if (num === 3) pairedClasses.push(5, 21, 35);
   else if (num === 30) pairedClasses.push(29, 31, 32);
+  else if (num === 32) pairedClasses.push(30, 29, 33);
   else pairedClasses.push(35, num === 1 ? 2 : num - 1);
 
   return (
@@ -166,7 +171,7 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
                 Class {num}
               </span>
               <span className="px-3 py-1 bg-sd-bg-2 border border-sd-border text-sd-text text-xs font-semibold rounded-full">
-                {classDoc.type} Category
+                {resolvedType} Category
               </span>
               <span className="px-3 py-1 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium rounded-full">
                 Nice Classification (12th Edition)
@@ -190,10 +195,26 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
           </div>
 
           <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-sd-text">
-            Trademark <span className="text-sd-pink">Class {num}</span> Registration in India
+            {num === 30 ? (
+              <>
+                Trademark <span className="text-sd-pink">Class 30</span> India: Food Products, Spices, Tea &amp; Bakery
+              </>
+            ) : (
+              <>
+                Trademark <span className="text-sd-pink">Class {num}</span> Registration in India
+              </>
+            )}
           </h1>
           <p className="mt-4 text-base sm:text-lg text-sd-muted max-w-4xl leading-relaxed">
-            {classDoc.description}. Securing trademark registration under Class {num} grants exclusive, proprietary commercial rights across India, shielding your enterprise against brand infringement, imitation, and unauthorized commercial exploitation.
+            {num === 30 ? (
+              <>
+                <strong>Trademark Class 30</strong> covers plant-origin processed foods, daily kitchen staples, coffee, tea, rice, atta, spices, masala blends, honey, biscuits, and bakery confectionery. It does <strong>not</strong> cover packaged drinking water (Class 32) or dairy/edible oils (Class 29).
+              </>
+            ) : (
+              <>
+                {classDoc.description}. Securing trademark registration under Class {num} grants exclusive statutory rights across India under the Trade Marks Act, 1999.
+              </>
+            )}
           </p>
 
           <div className="mt-8 flex flex-wrap gap-4 items-center">
@@ -209,8 +230,197 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
             >
               Calculate Class {num} Filing Fees ↓
             </a>
+            <Link
+              href="/ip-services/class-finder"
+              className="inline-flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-sd-pink hover:underline"
+            >
+              Search Other Classes →
+            </Link>
           </div>
         </div>
+
+        {/* ABOVE-THE-FOLD CLASS 30 GOODS, WATER RULE & OBJECTION DEFENSE */}
+        {num === 30 && (
+          <div className="mt-8 space-y-8">
+            <script
+              type="application/ld+json"
+              dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                  "@context": "https://schema.org",
+                  "@type": "FAQPage",
+                  mainEntity: [
+                    {
+                      "@type": "Question",
+                      name: "What goods are covered under Trademark Class 30 in India?",
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text: "Trademark Class 30 covers staple processed food products including spices, blended masalas, coffee, tea, rice, atta and flour preparations, bread, biscuits, confectionery, chocolate, ice cream, sugar, honey, vinegar, sauces, and extruded namkeen snacks.",
+                      },
+                    },
+                    {
+                      "@type": "Question",
+                      name: "Is packaged drinking water registered under Class 30 or Class 32?",
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text: "Packaged drinking water, mineral waters, aerated waters, and fruit juices belong strictly to Trademark Class 32. Class 30 covers tea, coffee, cocoa, and beverage flavorings.",
+                      },
+                    },
+                    {
+                      "@type": "Question",
+                      name: "Why do Class 30 spice and food marks face Section 9 or Section 11 objections?",
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text: "Descriptive food terms (such as Pure Masala or Malabar Tea) face Section 9(1)(b) refusal unless prior use is proved, while phonetically similar marks in cognate food classes 29 and 31 frequently trigger Section 11 conflicts.",
+                      },
+                    },
+                    {
+                      "@type": "Question",
+                      name: "What are the government fees for Class 30 trademark registration in 2026?",
+                      acceptedAnswer: {
+                        "@type": "Answer",
+                        text: "Form TM-A e-filing is ₹4,500 per class for Individuals, DPIIT Startups, and Udyam Micro/Small enterprises, and ₹9,000 per class for Companies, LLPs, and non-MSME partnerships.",
+                      },
+                    },
+                  ],
+                }),
+              }}
+            />
+
+            {/* Direct Answer Table: Class 30 vs Class 29 vs Class 31 vs Class 32 */}
+            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 sm:p-8">
+              <div className="flex flex-wrap items-center gap-2 mb-3">
+                <span className="px-2.5 py-1 bg-amber-200/70 text-amber-950 text-xs font-bold rounded-md font-mono">
+                  Instant Goods Classification Check
+                </span>
+                <span className="text-xs font-semibold text-amber-900">
+                  Class 30 vs Class 32 vs Class 29 / 31
+                </span>
+              </div>
+              <h2 className="text-xl sm:text-2xl font-bold text-amber-950 mb-4">
+                Class 30 Food Scope &amp; Packaged Drinking Water Boundary
+              </h2>
+              <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 text-xs sm:text-sm">
+                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
+                  <h3 className="font-bold text-slate-900 mb-1">✓ Class 30 (Core Food)</h3>
+                  <p className="text-slate-600 leading-relaxed text-xs">
+                    Spices, blended masalas, atta, rice, noodles, bakery, sweets, namkeen, honey, tea, coffee, cocoa, sauces.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
+                  <h3 className="font-bold text-slate-900 mb-1">
+                    ✗ Bottled Water →{" "}
+                    <Link href="/ip-services/trademarks/class/32" className="text-sky-700 underline">
+                      Class 32
+                    </Link>
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed text-xs">
+                    Packaged drinking water, mineral water, soda, energy drinks, and fruit juices must be filed in Class 32.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
+                  <h3 className="font-bold text-slate-900 mb-1">
+                    ↔ Dairy &amp; Oils →{" "}
+                    <Link href="/ip-services/trademarks/class/29" className="text-sd-pink underline">
+                      Class 29
+                    </Link>
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed text-xs">
+                    Ghee, paneer, edible oils, dry fruits, jams, pickles, and processed meat/poultry fall under Class 29.
+                  </p>
+                </div>
+                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
+                  <h3 className="font-bold text-slate-900 mb-1">
+                    ↔ Raw Agri →{" "}
+                    <Link href="/ip-services/trademarks/class/31" className="text-emerald-700 underline">
+                      Class 31
+                    </Link>
+                  </h3>
+                  <p className="text-slate-600 leading-relaxed text-xs">
+                    Unprocessed raw grains, fresh fruits, vegetables, seeds, and animal feed belong in Class 31.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Detailed Class 30 Food Categories */}
+            <div className="bg-white border border-sd-border rounded-2xl p-6 sm:p-8">
+              <h2 className="text-xl font-bold text-sd-text mb-2">
+                Specific Indian Goods Covered Under Class 30
+              </h2>
+              <p className="text-sm text-sd-muted mb-5 leading-relaxed">
+                Exact item descriptions matter on Form TM-A: narrow wording misses SKU launches, while overly vague headings invite objection. Typical Indian D2C &amp; FMCG specifications include:
+              </p>
+              <div className="grid sm:grid-cols-3 gap-3 text-xs">
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Spices, Masalas &amp; Seasonings</p>
+                  <p className="text-slate-600">Turmeric, chili powder, coriander, garam masala, blended curry powders, table salt, vinegar, and sauces.</p>
+                </div>
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Atta, Rice &amp; Grain Staples</p>
+                  <p className="text-slate-600">Whole wheat atta, besan, maida, milled rice, suji, oats, noodles, pasta, vermicelli, and breakfast cereals.</p>
+                </div>
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Bakery, Mithai &amp; Confectionery</p>
+                  <p className="text-slate-600">Biscuits, bread, cakes, chocolates, Indian sweets/mithai, ice cream, and frozen desserts.</p>
+                </div>
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Tea, Coffee &amp; Cocoa</p>
+                  <p className="text-slate-600">CTC Assam tea, Darjeeling tea leaves, green tea infusions, roast coffee beans, instant coffee, and chicory mixes.</p>
+                </div>
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Natural Sweeteners &amp; Condiments</p>
+                  <p className="text-slate-600">Raw honey, jaggery (gur), cane sugar, culinary chutneys, mustard, and seasoning pastes.</p>
+                </div>
+                <div className="border border-slate-200 rounded-lg p-3.5 bg-slate-50/50">
+                  <p className="font-bold text-slate-900 mb-1">Namkeen &amp; Extruded Snacks</p>
+                  <p className="text-slate-600">Flour/cereal-based namkeen, bhujia, khakhra, popcorn, roasted grain mixes, and wafers (note: potato chips belong in Class 29).</p>
+                </div>
+              </div>
+            </div>
+
+            {/* Practitioner Reality: Section 9 / 11 Objections + Direct Conflict Check Form */}
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+              <div className="lg:col-span-7 bg-white border border-sd-border rounded-2xl p-6 sm:p-8 space-y-4">
+                <span className="inline-block px-2.5 py-1 bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold rounded-md font-mono">
+                  Why Class 30 Applications Get Objected (And How We Clear Them)
+                </span>
+                <h2 className="text-xl font-bold text-slate-900">
+                  Real Section 9 &amp; Section 11 Traps for Indian Food Brands
+                </h2>
+                <div className="space-y-3 text-sm text-slate-600 leading-relaxed">
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="font-bold text-slate-900 mb-1">
+                      1. Section 9(1)(b) Descriptive / Geographical Words
+                    </p>
+                    <p className="text-xs sm:text-sm">
+                      Names such as <em>&quot;Pure Ghar Masala&quot;</em>, <em>&quot;Shudh Chai&quot;</em>, or geographic terms like <em>&quot;Malabar Spice&quot;</em> routinely draw Examination Reports for lacking distinctiveness. Filing early with GST sales invoices &amp; User Affidavit or choosing an arbitrary coined prefix prevents costly hearings.
+                    </p>
+                  </div>
+                  <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
+                    <p className="font-bold text-slate-900 mb-1">
+                      2. Section 11 Cross-Class Citation (Classes 29 &amp; 31)
+                    </p>
+                    <p className="text-xs sm:text-sm">
+                      Because Indian kirana stores and quick-commerce apps shelve rice, spices, edible oil, and dairy together, Registry Examiners frequently cite existing marks in <strong>Class 29</strong> and <strong>Class 31</strong> as cognate/allied goods — and enforce a strict <strong>30-day Rule 33 reply deadline</strong>.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 bg-white border border-sd-border rounded-2xl p-6 shadow-sm">
+                <CalculatorQuickLeadForm
+                  service="Trademark Class 30 Conflict Check"
+                  heading="Check Class 30 / 29 / 32 Availability Free"
+                  ctaLabel="Request Class 30 Conflict Report"
+                  contextSummary="Class 30 Food & Spices Page — Free Pre-Filing Clearance & Section 9/11 Risk Audit"
+                  analyticsChannel="class_30_conflict_check"
+                  variant="light"
+                  analyticsMeta={{ class_number: 30 }}
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Detailed Industry Applications */}
         <section className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -253,11 +463,11 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
             <h3 className="mt-2 text-lg font-bold text-sd-text">Form TM-A E-Filing</h3>
             <div className="mt-3 space-y-2 text-xs">
               <div className="flex justify-between py-1 border-b border-sd-border/60">
-                <span className="text-sd-muted">Individual / MSME / Startup:</span>
+                <span className="text-sd-muted">Individual / Udyam Micro-Small / Startup:</span>
                 <strong className="font-mono text-emerald-700">₹4,500</strong>
               </div>
               <div className="flex justify-between py-1">
-                <span className="text-sd-muted">Company / LLP / Corporate:</span>
+                <span className="text-sd-muted">Company / LLP / Medium Enterprise:</span>
                 <strong className="font-mono text-sd-text">₹9,000</strong>
               </div>
             </div>
@@ -271,171 +481,6 @@ export default async function NiceClassPage({ params }: ClassPageProps) {
             intentTitle={`Class ${num} Trademark Registration`}
           />
         </section>
-
-        {/* Specialized High-Intent Section for Class 30 (Food Products & Water Classification) */}
-        {num === 30 && (
-          <div className="mt-12 space-y-8">
-            <script
-              type="application/ld+json"
-              dangerouslySetInnerHTML={{
-                __html: JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "FAQPage",
-                  mainEntity: [
-                    {
-                      "@type": "Question",
-                      name: "What goods are covered under Trademark Class 30 in India?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Trademark Class 30 covers staple agricultural and processed food products, including coffee, tea, cocoa, artificial coffee, rice, pasta, noodles, tapioca, sago, flour and cereal preparations, bread, pastries, confectionery, chocolate, ice cream, sorbets, sugar, honey, yeast, baking-powder, salt, seasonings, spices, preserved herbs, vinegar, and sauces.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Is packaged drinking water registered under Class 30 or Class 32?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Packaged drinking water, mineral waters, aerated waters, and non-alcoholic beverages belong strictly to Trademark Class 32. Class 30 only covers tea, coffee, and flavorings added to beverages. If your brand manufactures packaged drinking water, filing under Class 32 is mandatory.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "What are the official government fees for Class 30 trademark registration in 2026?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "The official statutory e-filing fee for Form TM-A under Class 30 is ₹4,500 per class for Individuals, Startups, and MSME/Udyam registered entities. For corporate companies without MSME status, the fee is ₹9,000 per class.",
-                      },
-                    },
-                    {
-                      "@type": "Question",
-                      name: "Can a food brand register in both Class 29 and Class 30?",
-                      acceptedAnswer: {
-                        "@type": "Answer",
-                        text: "Yes. In fact, most FMCG and food brands file a multi-class trademark application covering Class 29 (dairy, edible oils, meat, processed fruits/vegetables) and Class 30 (spices, flour, bakery, confectionery, tea, coffee) to prevent competitors from launching imitation items under the same brand name.",
-                      },
-                    },
-                  ],
-                }),
-              }}
-            />
-
-            {/* Critical Classification Callout Box */}
-            <div className="bg-amber-50/70 border border-amber-200 rounded-2xl p-6 sm:p-8">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="px-2.5 py-1 bg-amber-200/60 text-amber-900 text-xs font-bold rounded-md font-mono">
-                  Statutory Classification Rule
-                </span>
-                <span className="text-xs font-semibold text-amber-800">
-                  Nice Classification 12th Edition Clarification
-                </span>
-              </div>
-              <h2 className="text-xl sm:text-2xl font-bold text-amber-950 mb-3">
-                Class 30 vs Class 32: Where Does Packaged Drinking Water Belong?
-              </h2>
-              <p className="text-sm text-amber-900/90 leading-relaxed max-w-4xl mb-4">
-                A common filing error in India is attempting to register <strong>packaged drinking water or mineral water</strong> under Class 30. Under statutory CGPDTM guidelines:
-              </p>
-              <div className="grid sm:grid-cols-2 gap-4 text-xs sm:text-sm">
-                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
-                  <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
-                    <span className="text-emerald-700">✓</span> Class 30 Scope (Food &amp; Flavorings)
-                  </h4>
-                  <p className="text-slate-600 leading-relaxed text-xs">
-                    Covers coffee, tea, cocoa, spices, flour, bakery products, confectionery, and coffee/tea-based beverages. Does <em>not</em> cover bottled water or fruit juices.
-                  </p>
-                </div>
-                <div className="bg-white p-4 rounded-xl border border-amber-200/80">
-                  <h4 className="font-bold text-slate-900 mb-1 flex items-center gap-1.5">
-                    <span className="text-sky-700">✓</span> Class 32 Scope (Waters &amp; Beverages)
-                  </h4>
-                  <p className="text-slate-600 leading-relaxed text-xs">
-                    Covers packaged drinking water, natural mineral waters, aerated waters, energy drinks, and fruit juices. Beverage manufacturers must file under{" "}
-                    <Link href="/ip-services/trademarks/class/32" className="text-sky-700 font-bold underline">
-                      Class 32
-                    </Link>.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Goods Specification Breakdown */}
-            <div className="bg-white border border-sd-border rounded-2xl p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-sd-text mb-4">
-                Detailed Goods Specification for Trademark Class 30 in India
-              </h3>
-              <p className="text-sm text-sd-muted mb-6 leading-relaxed">
-                When filing Form TM-A with the Trade Marks Registry, your application must accurately list the specific goods sold. Class 30 includes:
-              </p>
-              <div className="grid sm:grid-cols-3 gap-3 text-xs">
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Bakery &amp; Confectionery</p>
-                  <p className="text-slate-600">Bread, cakes, pastries, biscuits, cookies, chocolates, sweets, and edible ices.</p>
-                </div>
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Spices &amp; Seasonings</p>
-                  <p className="text-slate-600">Turmeric, chili powder, coriander, garam masala, salt, sauces, and cooking vinegar.</p>
-                </div>
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Grains &amp; Flours</p>
-                  <p className="text-slate-600">Atta, maida, rice, besan, oats, cereal preparations, noodles, and pasta.</p>
-                </div>
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Beverage Bases</p>
-                  <p className="text-slate-600">Tea leaves, green tea, roast coffee beans, cocoa powder, and chicory mixes.</p>
-                </div>
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Sweeteners &amp; Condiments</p>
-                  <p className="text-slate-600">Natural honey, jaggery, organic cane sugar, chutneys, and culinary dressings.</p>
-                </div>
-                <div className="border border-slate-200 rounded-lg p-3 bg-slate-50/50">
-                  <p className="font-bold text-slate-900 mb-1">Ready-to-Eat Snacks</p>
-                  <p className="text-slate-600">Namkeen, extruded cereal snacks, popcorn, roasted grain mixtures, and wafers.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Class 30 FAQs Accordion */}
-            <div className="bg-white border border-sd-border rounded-2xl p-6 sm:p-8">
-              <h3 className="text-xl font-bold text-sd-text mb-6">
-                Frequently Asked Questions About Class 30 Trademark Registration
-              </h3>
-              <div className="space-y-4">
-                <div className="border border-slate-200 rounded-xl p-4">
-                  <h4 className="text-sm font-bold text-slate-900 mb-1">
-                    What goods are covered under Trademark Class 30 in India?
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Trademark Class 30 covers staple foods including spices, coffee, tea, flour, cereal preparations, bread, pastries, confectionery, edible ices, sugar, honey, and condiments.
-                  </p>
-                </div>
-                <div className="border border-slate-200 rounded-xl p-4">
-                  <h4 className="text-sm font-bold text-slate-900 mb-1">
-                    Is packaged drinking water registered under Class 30 or Class 32?
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Packaged drinking water, aerated water, and mineral waters are registered under <strong>Class 32</strong>. Class 30 covers tea, coffee, and flavorings added to beverages.
-                  </p>
-                </div>
-                <div className="border border-slate-200 rounded-xl p-4">
-                  <h4 className="text-sm font-bold text-slate-900 mb-1">
-                    What are the government fees for registering a Class 30 food trademark in 2026?
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    The official e-filing fee is <strong>₹4,500</strong> for individuals and registered MSME/Startups holding a valid Udyam certificate, and <strong>₹9,000</strong> for corporate companies.
-                  </p>
-                </div>
-                <div className="border border-slate-200 rounded-xl p-4">
-                  <h4 className="text-sm font-bold text-slate-900 mb-1">
-                    Can a food company register both Class 29 and Class 30 together?
-                  </h4>
-                  <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                    Yes. Most FMCG enterprises file multi-class applications covering Class 29 (edible oils, dairy, dry fruits) and Class 30 (spices, flour, tea, coffee, bakery) to ensure 360-degree brand protection.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* Nice Classes Grid Navigator */}
         <section className="mt-12 bg-white border border-sd-border rounded-2xl p-6 sm:p-10 mb-12">
