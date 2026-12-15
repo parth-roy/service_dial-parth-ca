@@ -59,7 +59,14 @@ Coverage: 50+ Primary Commercial Metros, Industrial Corridors & SEZs across all 
 
 ---
 
-## 2. Interactive Statutory Tools & Knowledge Desks
+## 2. Interactive Statutory Tools, Taxation, B2C Filings & IP Desks
+- **Corporate Taxation, GST & MCA Retainers:** https://servicedialtm.com/services/taxation-and-gst
+- **Outsourced Accounts Department (Tally / Zoho):** https://servicedialtm.com/services/finance-and-audit/outsourced-accounts-department
+- **B2C & MSME Express Filings (ITR, Form 26QB Property TDS, VPOB GST):** https://servicedialtm.com/filings
+- **CFO & Controller Decision Desk:** https://servicedialtm.com/cfo-desk
+- **IP & Trademark Prosecution (Form TM-A, Class 1–45, Status & Fee Calculator):** https://servicedialtm.com/ip-services
+- **Accounts Department TCO Calculator:** https://servicedialtm.com/tools/accounts-department-tco-calculator
+- **Form 26QB Property TDS Calculator:** https://servicedialtm.com/tools/property-tds-26qb-calculator
 - **Multi-State Professional Tax Calculator:** https://servicedialtm.com/tools/wb-professional-tax-calculator
 - **EPFO ₹25,000 Wage Ceiling Calculator:** https://servicedialtm.com/tools/epfo-wage-ceiling-calculator
 - **MSME Section 43B(h) Exposure Audit Tool:** https://servicedialtm.com/tools/msme-43bh-calculator

@@ -5,22 +5,25 @@ const services = [
   { label: "HRMS & Payroll Outsourcing", href: "/services/hrms-and-payroll" },
   { label: "Statutory Labour Compliance", href: "/services/compliance-services" },
   { label: "Staffing & Recruitment", href: "/services/staffing-and-recruitment" },
-  { label: "Finance & Audit", href: "/services/finance-and-audit" },
+  { label: "Finance, Accounts & Audit", href: "/services/finance-and-audit" },
+  { label: "Taxation, GST & MCA", href: "/services/taxation-and-gst" },
+  { label: "Express Filings (ITR / 26QB)", href: "/filings" },
   { label: "Trademark & IP Services", href: "/ip-services" },
 ];
 
 const regulatoryResources = [
+  { label: "CFO & Controller Desk", href: "/cfo-desk" },
   { label: "EPFO ₹25,000 Wage Ceiling Guide", href: "/resources/epfo-wage-ceiling-25000" },
   { label: "West Bengal Professional Tax 2026", href: "/resources/west-bengal-professional-tax-2026" },
-  { label: "WB Labour Welfare Fund (LWF)", href: "/resources/west-bengal-labour-welfare-fund" },
-  { label: "Compliance Calculators & Tools", href: "/tools" },
-  { label: "Industry Compliance Verticals", href: "/industries" },
+  { label: "Compliance & Tax Calculators", href: "/tools" },
+  { label: "Industrial & IT Business Hubs", href: "/hubs" },
 ];
 
 const company = [
   { label: "About Service Dial", href: "/about" },
   { label: "Compliance Case Studies", href: "/case-studies" },
   { label: "Locations Directory", href: "/locations" },
+  { label: "HTML Sitemap Directory", href: "/sitemap" },
   { label: "Contact & Mandate Desk", href: "/contact" },
 ];
 

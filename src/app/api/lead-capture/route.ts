@@ -2,8 +2,25 @@ import { NextRequest, NextResponse } from "next/server";
 import dbConnect from "@/lib/mongodb";
 import { LeadInquiry } from "@/models/Conversion";
 import { syncLeadToGoogleSheets } from "@/lib/sheetsSync";
+import { assignLeadOwner } from "@/lib/leadRouting";
 import fs from "node:fs/promises";
 import path from "node:path";
+
+const RATE_WINDOW_MS = 60_000;
+const RATE_MAX = 8;
+const ipHits = new Map<string, { count: number; expiresAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const prev = ipHits.get(ip);
+  if (!prev || now > prev.expiresAt) {
+    ipHits.set(ip, { count: 1, expiresAt: now + RATE_WINDOW_MS });
+    return false;
+  }
+  if (prev.count >= RATE_MAX) return true;
+  prev.count += 1;
+  return false;
+}
 
 export async function POST(request: NextRequest) {
   try {
@@ -21,6 +38,7 @@ export async function POST(request: NextRequest) {
       service = "HRMS & Payroll Management",
       headcount,
       timeline,
+      city,
       message,
       sourceUrl,
       dpdpConsent = true,
@@ -34,6 +52,7 @@ export async function POST(request: NextRequest) {
     const cleanService = (service || "HRMS & Payroll Management").trim();
     const cleanHeadcount = (headcount || "").trim();
     const cleanTimeline = (timeline || "Immediate").trim();
+    const cleanCity = (city || "").trim();
     const cleanMessage = (message || "").trim();
 
     if (!cleanPhone && !cleanEmail) {
@@ -63,6 +82,24 @@ export async function POST(request: NextRequest) {
       : request.headers.get("x-real-ip") || "127.0.0.1";
     const userAgent = request.headers.get("user-agent") || "unknown";
 
+    if (isRateLimited(ipAddress)) {
+      return NextResponse.json(
+        {
+          success: false,
+          saved: false,
+          error: "Too many submissions from your connection. Please try again in a minute or call +91 87778 64949.",
+        },
+        { status: 429 }
+      );
+    }
+
+    const routing = assignLeadOwner({
+      service: cleanService,
+      city: cleanCity,
+      headcount: cleanHeadcount,
+      timeline: cleanTimeline,
+    });
+
     const leadId = `SD-${Date.now().toString(36).toUpperCase()}-${Math.floor(
       1000 + Math.random() * 9000
     )}`;
@@ -76,11 +113,14 @@ export async function POST(request: NextRequest) {
         email: cleanEmail,
         company: cleanCompany,
         service: cleanService,
+        city: cleanCity,
         headcount: cleanHeadcount,
         message: cleanMessage,
+        assignedDesk: routing.desk,
+        slaTarget: routing.slaTarget,
         sourceUrl: sourceUrl || "https://servicedialtm.com",
       },
-      serviceContext: cleanService,
+      serviceContext: cleanCity ? `${cleanService} (${cleanCity})` : cleanService,
       consentProvenance: {
         optInTimestamp: new Date(),
         termsVersion: "DPDP-2023-V1.0",
@@ -89,7 +129,7 @@ export async function POST(request: NextRequest) {
         userAgent,
       },
       utmParams: utmParams || {},
-      priorityLevel: "STANDARD_ENTERPRISE" as const,
+      priorityLevel: routing.priorityLevel,
       intakeStatus: "New" as const,
     };
 
@@ -138,11 +178,11 @@ export async function POST(request: NextRequest) {
       phone: cleanPhone,
       email: cleanEmail,
       company: cleanCompany,
-      service: cleanService,
+      service: cleanCity ? `${cleanService} — ${cleanCity}` : cleanService,
       timeline: cleanTimeline,
       headcount: cleanHeadcount,
-      priority: "STANDARD_ENTERPRISE",
-      message: cleanMessage,
+      priority: routing.priorityLevel,
+      message: `${cleanMessage} [Desk: ${routing.desk} | SLA: ${routing.slaTarget}]`.trim(),
       sourceUrl: sourceUrl || "https://servicedialtm.com",
       dpdpConsent: Boolean(dpdpConsent),
     });
@@ -176,6 +216,8 @@ export async function POST(request: NextRequest) {
       },
       leadId,
       channel: cleanChannel,
+      desk: routing.desk,
+      slaTarget: routing.slaTarget,
       message: "Lead inquiry captured successfully.",
     });
   } catch (error: unknown) {

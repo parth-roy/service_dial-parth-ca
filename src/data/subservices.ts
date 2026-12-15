@@ -8,7 +8,7 @@
 
 export interface SubService {
   slug: string;
-  pillarSlug: "finance-and-audit" | "hrms-and-payroll" | "staffing-and-recruitment" | "compliance-services";
+  pillarSlug: "finance-and-audit" | "hrms-and-payroll" | "staffing-and-recruitment" | "compliance-services" | "taxation-and-gst";
   pillarName: string;
   title: string;
   shortTitle: string;
@@ -1922,7 +1922,243 @@ export const SUBSERVICES_CATALOG: Record<string, SubService> = {
         answer: "Form B is a statutory maintenance certificate issued by an authorized, state-licensed fire agency certifying that all fire prevention and life safety systems installed in the building remain fully functional and in good working condition. It must be submitted bi-annually (typically in January and July) to the local fire department. Failure to submit Form B can lead to revocation of the building's Occupancy Certificate."
       }
     ]
-  }
+  },
+
+  "outsourced-accounts-department": {
+    slug: "outsourced-accounts-department",
+    pillarSlug: "finance-and-audit",
+    pillarName: "Finance & Audit",
+    title: "Outsourced Accounts Department & Managed Bookkeeping (Tally / Zoho)",
+    shortTitle: "Outsourced Accounts Dept",
+    badge: "Full-Stack Accounts Pod",
+    tagline: "Daily TallyPrime / Zoho Books Bookkeeping, Bank/CC Reco, AP/AR & CMA Close",
+    metaTitle: "Outsourced Accounts Department & Bookkeeping Services India",
+    metaDescription: "Replace fragile in-house accounting churn with Service Dial's managed Accounts Department. Daily TallyPrime/Zoho Books entry, bank reconciliation, MSME 43B(h) gatekeeping, GST/TDS readiness, and Day-5 MIS.",
+    blufSummary: "Service Dial acts as your end-to-end Outsourced Accounts Department across India—combining daily voucher processing in TallyPrime, Zoho Books, or SAP with senior CMA/CA review, MSME 43B(h) compliance tracking, and Day-5 monthly financial closes at 35–50% lower TCO than in-house hiring.",
+    regulatoryFramework: [
+      "Companies Act 2013 Section 128 (Books of Account Maintenance & Audit Trail Rule 11(g))",
+      "Income Tax Act 1961 Section 43B(h) & Section 44AB Accounting Alignment",
+      "CGST Act 2017 Section 16(2)(aa) Input Tax Credit Reconciliation",
+      "Accounting Standards (AS) / Ind AS Accrual Accounting Governance",
+    ],
+    keyCapabilities: [
+      {
+        title: "Daily TallyPrime, Zoho Books & ERP Accounting",
+        description: "Recording sales, purchase invoices, vendor vouchers, petty cash, and bank feeds with MCA-compliant Edit Log (audit trail) hygiene.",
+      },
+      {
+        title: "Bank, Card & Gateway Reconciliation",
+        description: "Weekly matching of multi-bank statements, Razorpay/Cashfree settlements, UPI payouts, and loan/OD schedules.",
+      },
+      {
+        title: "AP MSME 43B(h) & AR Ageing Control",
+        description: "Flagging Micro & Small supplier invoices approaching 45 days alongside weekly customer DSO collection trackers.",
+      },
+      {
+        title: "Monthly P&L, Balance Sheet & Audit Readiness",
+        description: "Delivery of trial balance, accrual provisions, and audit-ready schedules before statutory auditor year-end visits.",
+      },
+    ],
+    deliverables: [
+      "Dedicated Accounts Pod (Executive Accountant + CMA/CA Reviewer)",
+      "Monthly Trial Balance, P&L, Cash Flow & Variance Pack by Day 5–7",
+      "Reconciled Bank, GSTR-2B ITC & Form 26AS / AIS Ledger Schedules",
+      "MSME Udyam Supplier Ageing & 43B(h) Payment Warning Report",
+    ],
+    slaMetrics: [
+      { label: "Voucher Processing SLA", value: "24–48 Hours", detail: "Invoices booked and tagged to GST/TDS ledgers continuously" },
+      { label: "Month-End MIS Delivery", value: "5th Working Day", detail: "Management accounts closed and reviewed by senior controller" },
+      { label: "Audit Trail Compliance", value: "100% Rule 11(g)", detail: "Tamper-evident voucher chronology in TallyPrime/Zoho Books" },
+    ],
+    faqs: [
+      {
+        question: "How is an Outsourced Accounts Department cheaper than hiring an in-house senior accountant?",
+        answer: "Hiring a reliable senior accountant plus part-time CA oversight typically costs ₹65,000–₹1,20,000/month when factoring EPF, ESIC, gratuity, seat infrastructure, leave cover, and attrition risk. Service Dial delivers an uninterrupted multi-reviewer pod starting from fractional monthly retainers with zero resignation risk.",
+      },
+      {
+        question: "Do we keep ownership of our TallyPrime or Zoho Books data?",
+        answer: "Yes, 100%. We work inside your licensed TallyPrime cloud server, Zoho Books organization, or ERP tenant under bilateral NDA with role-based access and full audit trail preservation.",
+      },
+      {
+        question: "Does Service Dial also coordinate with our Statutory Auditor during annual audits?",
+        answer: "Yes. We compile the complete audit pack—fixed asset schedules, bank confirmations, TDS/GST reconciliations, and debtor/creditor ageing—cutting auditor queries and rework drastically.",
+      },
+    ],
+  },
+
+  "gst-retainer-and-notices": {
+    slug: "gst-retainer-and-notices",
+    pillarSlug: "taxation-and-gst",
+    pillarName: "Taxation, GST & MCA",
+    title: "Corporate GST Retainer, Multi-State VPOB & DRC-01 Notice Defense",
+    shortTitle: "GST Retainer & Notices",
+    badge: "CGST & SGST Compliance Desk",
+    tagline: "Zero-Mismatch GSTR-1/3B/2B Reconciliation, GSTR-9/9C & Show-Cause Replies",
+    metaTitle: "GST Retainer, GSTR-2B Reconciliation & DRC-01 Notice Defense India",
+    metaDescription: "End-to-end monthly GST compliance, automated GSTR-2B vs purchase book matching, GSTR-9/9C annual audits, e-commerce APOB/VPOB GST registration, and DRC-01/ASMT-10 notice replies across India.",
+    blufSummary: "Service Dial shields businesses from GST Input Tax Credit (ITC) reversals, blocked Electronic Credit Ledgers, and DRC-01 demand orders through automated 14th-of-month GSTR-2B reconciliations, e-Invoice/E-Way Bill audits, and statutory GST notice representation.",
+    regulatoryFramework: [
+      "CGST / SGST Act 2017 Section 16(2)(aa) & Rule 36(4) ITC Matching",
+      "CGST Sections 61 (ASMT-10 Scrutiny), 73 & 74 (DRC-01 Demand & Adjudication)",
+      "Section 44 GSTR-9 & GSTR-9C Annual Reconciliation Rules",
+      "Rule 88D (DRC-01C) & Rule 88C (DRC-01B) Automated Portal Intimations",
+    ],
+    keyCapabilities: [
+      {
+        title: "Automated GSTR-2B vs Books Matching",
+        description: "Line-item reconciliation of supplier GSTINs, invoice values, and tax splits before monthly GSTR-3B offset.",
+      },
+      {
+        title: "DRC-01, DRC-01B/C & ASMT-10 Rebuttals",
+        description: "Drafting factual reconciliation annexures, Rule 37A confirmations, and reply submissions within statutory deadlines.",
+      },
+      {
+        title: "Multi-State E-Commerce VPOB / APOB GST",
+        description: "Pan-India GST state registrations for Amazon FBA, Flipkart, Zepto, and Blinkit warehouse fulfillment.",
+      },
+      {
+        title: "GSTR-9 Annual Return & 9C Reconciliation",
+        description: "Table-wise outward supply, HSN summary, and audited financial turnover tie-out.",
+      },
+    ],
+    deliverables: [
+      "Monthly GSTR-1, IFF, GSTR-3B & PMT-06 Working Papers",
+      "Vendor Non-Filer Hold List Protecting Working Capital Before Payouts",
+      "GSTR-9 / GSTR-9C Audited Reconciliation Statement",
+      "Written Legal Reply Dossier for ASMT-10, DRC-01 & ITC Block (Rule 86A)",
+    ],
+    slaMetrics: [
+      { label: "GSTR-2B Cutoff Audit", value: "14th–18th Monthly", detail: "ITC anomalies isolated 48+ hours before 20th 3B filing" },
+      { label: "Notice Triage SLA", value: "< 48 Hours", detail: "Urgent ASMT-10 / DRC-01 deadline mapping and draft review" },
+      { label: "ITC Accuracy", value: "99.9%", detail: "Zero unmatched credit availed above portal GSTR-2B records" },
+    ],
+    faqs: [
+      {
+        question: "What triggers a GST DRC-01B or ASMT-10 notice automatically on the portal?",
+        answer: "Rule 88C (DRC-01B) triggers when outward tax liability in GSTR-1 exceeds GSTR-3B, while Rule 88D (DRC-01C) and ASMT-10 trigger when ITC claimed in GSTR-3B exceeds eligible auto-populated GSTR-2B credit. Our 18th-of-month three-way lock eliminates both.",
+      },
+      {
+        question: "Can Service Dial handle multi-state GST compliance for e-commerce brands from a single desk?",
+        answer: "Yes. We manage APOB/VPOB state registrations and consolidated monthly nil/active GSTR-1 and 3B filings across all Indian states where your marketplace warehouses are located.",
+      },
+    ],
+  },
+
+  "corporate-tax-audit-tds": {
+    slug: "corporate-tax-audit-tds",
+    pillarSlug: "taxation-and-gst",
+    pillarName: "Taxation, GST & MCA",
+    title: "Income Tax Audit (Sec 44AB), Form 3CD & Corporate TDS (24Q/26Q/27Q)",
+    shortTitle: "Tax Audit & TDS",
+    badge: "Income Tax Act 1961",
+    tagline: "Section 44AB Tax Audits, ITR-6 Filing, TDS 24Q/26Q/27Q & Section 43B(h) Scrutiny",
+    metaTitle: "Corporate Tax Audit Section 44AB & TDS 24Q/26Q/27Q Services India",
+    metaDescription: "Comprehensive Section 44AB tax audit readiness, Form 3CD MSME 43B(h) reporting, corporate ITR-6, and zero-default monthly Challan 281 & quarterly TDS 24Q/26Q/27Q filings across India.",
+    blufSummary: "Service Dial protects corporate balance sheets from Section 40(a)(ia) disallowances, Section 43B(h) MSME tax add-backs, and TRACES short-deduction notices through continuous TDS verification and Section 44AB Form 3CD preparation.",
+    regulatoryFramework: [
+      "Income Tax Act 1961 Section 44AB & Form 3CA/3CB/3CD Tax Audit",
+      "Sections 192, 194C, 194H, 194I, 194J, 194Q & 206C(1H) TDS/TCS Compliance",
+      "Section 43B(h) MSME Clause 22 Form 3CD Mandatory Disclosures",
+      "Section 201(1A) Interest & Section 234E Late Fee Prevention",
+    ],
+    keyCapabilities: [
+      {
+        title: "Monthly TDS Validation & Challan 281",
+        description: "PAN-Aadhaar operative checks (preventing 20% Sec 206AA higher TDS), threshold monitoring, and 7th-of-month remittance.",
+      },
+      {
+        title: "Quarterly 24Q, 26Q, 27Q & Lower Deduction Certificates",
+        description: "FVU-validated TRACES returns, Form 16/16A distribution, and Section 197 LDC processing.",
+      },
+      {
+        title: "Form 3CD Clause-by-Clause Preparation",
+        description: "Pre-audit reconciliation of Clause 22 (MSME 43B(h)), Clause 34 (TDS compliance), and ICDS adjustments.",
+      },
+      {
+        title: "AIS / 26AS Reconciliation & Corporate ITR",
+        description: "Eliminating high-value SFT reporting mismatches prior to September/October statutory due dates.",
+      },
+    ],
+    deliverables: [
+      "Monthly TDS Computation Sheet & Paid Challan 281 Dossier",
+      "Quarterly TRACES Conso Files & Digitally Signed Form 16 / 16A",
+      "Form 3CD Clause 22 & 34 Audit Reconciliation Pack",
+      "TRACES Default Resolution & Revised Return Processing",
+    ],
+    slaMetrics: [
+      { label: "TDS Deposit Cutoff", value: "5th Monthly", detail: "Cleared 48 hours ahead of 7th statutory deadline" },
+      { label: "Quarterly FVU Validation", value: "100% Error-Free", detail: "Zero Section 234E ₹200/day late filing penalties" },
+      { label: "3CD Readiness", value: "Continuous", detail: "Live tracking of Clause 22 MSME & Clause 34 TDS schedules" },
+    ],
+    faqs: [
+      {
+        question: "How does TDS default affect corporate income tax deductibility under Section 40(a)(ia)?",
+        answer: "If applicable TDS (under 194C, 194J, 194I, etc.) is not deducted or not deposited before the ITR due date, 30% of the underlying vendor expense is disallowed in taxable profit under Section 40(a)(ia), alongside 1%–1.5% monthly interest under Section 201(1A).",
+      },
+      {
+        question: "Do you handle NRI payments (Form 15CA / 15CB and Form 27Q)?",
+        answer: "Yes. Our tax desk coordinates DTAA treaty verification, CA Form 15CB certification, Form 15CA filings, and quarterly Form 27Q returns for foreign SaaS and consulting payouts.",
+      },
+    ],
+  },
+
+  "roc-mca-compliance": {
+    slug: "roc-mca-compliance",
+    pillarSlug: "taxation-and-gst",
+    pillarName: "Taxation, GST & MCA",
+    title: "ROC & MCA Annual Compliance (AOC-4, MGT-7, LLP Form 8/11 & DIR-3 KYC)",
+    shortTitle: "ROC / MCA Compliance",
+    badge: "Companies Act 2013 & LLP Act",
+    tagline: "Annual MCA Filings, Statutory Registers, Share Capital Events & Active Status Defense",
+    metaTitle: "ROC & MCA Annual Filing Services (AOC-4, MGT-7, LLP Form 8/11) India",
+    metaDescription: "Zero-late-fee MCA/ROC annual compliance for Private Limited companies and LLPs across India: AOC-4, MGT-7/7A, DPT-3, MSME-1, LLP Form 8 & 11, and DIR-3 KYC.",
+    blufSummary: "Service Dial keeps Private Limited companies, OPCs, and LLPs permanently compliant with the Registrar of Companies (RoC)—delivering timely AOC-4, MGT-7/7A, DPT-3, MSME-1, LLP Form 8/11, and DIR-3 KYC filings without ₹100/day MCA penalties.",
+    regulatoryFramework: [
+      "Companies Act 2013 Sections 92 (MGT-7/7A), 137 (AOC-4) & 173 (Board Meetings)",
+      "Companies (Acceptance of Deposits) Rules — Annual Form DPT-3",
+      "MSME Delayed Payments Half-Yearly Reporting — Form MSME-1",
+      "LLP Act 2008 Form 11 (May 30) & Form 8 Statement of Accounts (Oct 30)",
+    ],
+    keyCapabilities: [
+      {
+        title: "Private Limited & OPC Annual Filing Calendar",
+        description: "End-to-end ADT-1 auditor appointment, Board/AGM minutes, AOC-4 (XBLR where applicable), and MGT-7/7A filings.",
+      },
+      {
+        title: "LLP Form 11 & Form 8 Compliance",
+        description: "Managing May 30 Annual Return (Form 11) and October 30 Statement of Account & Solvency (Form 8).",
+      },
+      {
+        title: "Event-Based & Secretarial Governance",
+        description: "DIR-12 director changes, SH-7 capital increase, PAS-3 allotment, and INC-22 registered office shifts.",
+      },
+      {
+        title: "DPT-3, MSME-1 & Director KYC Hygiene",
+        description: "Preventing DIN deactivation (₹5,000 DIR-3 KYC reactivation fine) and MCA ₹100/day late fees.",
+      },
+    ],
+    deliverables: [
+      "Annual MCA Compliance Tracker (ADT-1, DPT-3, MSME-1, AOC-4, MGT-7)",
+      "Board Resolution & AGM Notice / Minutes Dossier",
+      "Stamped Statutory Registers (Members, Directors, Charges, Related Party)",
+      "SRN Challans & MCA V3 Portal Master Data Audit",
+    ],
+    slaMetrics: [
+      { label: "MCA V3 Portal Accuracy", value: "100%", detail: "Pre-scrutiny of DSCs, director DIN status & balances prior to upload" },
+      { label: "DIR-3 KYC Completion", value: "Before Sep 30", detail: "Zero ₹5,000 late DIN reactivation fees across all directors" },
+      { label: "RoC Bench Coverage", value: "All Indian RoCs", detail: "Kolkata, Mumbai, Pune, Delhi, Bengaluru, Chennai, Hyderabad & Ahmedabad" },
+    ],
+    faqs: [
+      {
+        question: "What is the penalty for missing AOC-4, MGT-7, or LLP Form 8/11 due dates?",
+        answer: "Under Section 403 of the Companies Act 2013 and LLP Rules, delayed annual filings attract an uncapped additional fee of ₹100 per day per form with no upper ceiling, alongside DIN disqualification risks for continuous non-filing.",
+      },
+      {
+        question: "Can Service Dial manage both our monthly GST/accounting and annual MCA filings under one contract?",
+        answer: "Yes. Combining monthly bookkeeping, GST/TDS, and annual Tax Audit + MCA compliance eliminates coordination gaps between accountants and company secretaries.",
+      },
+    ],
+  },
 };
 
 export function getSubServiceBySlug(slug: string): SubService | undefined {

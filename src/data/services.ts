@@ -242,4 +242,61 @@ export const SERVICES_CATALOG: Record<string, ServicePillar> = {
       },
     ],
   },
+
+  "taxation-and-gst": {
+    slug: "taxation-and-gst",
+    name: "Taxation, GST & MCA",
+    shortName: "Tax & GST",
+    tagline: "GST Retainers · DRC-01 Notice Defense · Tax Audit 44AB · ROC Filings",
+    metaTitleSuffix: "GST, Taxation & ROC Advisory",
+    metaDescriptionTemplate:
+      "Corporate GST filing, GSTR-2B ITC reconciliation, DRC-01 notice defense, Section 44AB tax audit, TDS 26Q, and ROC AOC-4/MGT-7 compliance in {city}, {state}.",
+    blufSummaryTemplate:
+      "Service Dial manages end-to-end GST compliance, Income Tax Act audits (Sec 44AB), multi-state VPOB/APOB GST registrations, TDS 24Q/26Q filings, and MCA/ROC annual governance in {city} under CA/CMA oversight.",
+    capabilities: [
+      {
+        title: "Monthly GST, GSTR-2B & 9/9C Audit",
+        description:
+          "Zero-mismatch GSTR-1/3B filing, automated GSTR-2B vs purchase register ITC matching, vendor non-filer alerts, and GSTR-9/9C annual reconciliation.",
+      },
+      {
+        title: "GST Notice & Scrutiny Defense (ASMT-10 / DRC-01)",
+        description:
+          "Structured statutory replies, Rule 36(4) ITC reconciliations, and adjudication representation before State SGST and Central CGST authorities.",
+      },
+      {
+        title: "Income Tax Audit (44AB) & Corporate TDS",
+        description:
+          "Tax Audit Form 3CD preparation, Section 43B(h) disallowance checks, corporate ITR-6, and quarterly TDS returns (24Q, 26Q, 27Q).",
+      },
+      {
+        title: "ROC / MCA Annual Secretarial Compliance",
+        description:
+          "Timely AOC-4, MGT-7/7A, LLP Form 8/11, DIR-3 KYC, and statutory register updates preventing ₹100/day MCA additional penalties.",
+      },
+    ],
+    slaMetrics: [
+      { label: "GSTR-2B Reco Cutoff", value: "14th–18th Monthly", detail: "Vendor ITC discrepancies flagged before 20th GSTR-3B offset" },
+      { label: "Notice Response SLA", value: "48 Hours", detail: "Structured ASMT-10 / DRC-01 reconciliation & draft submission" },
+      { label: "Zero Penalty Target", value: "100% On-Time", detail: "Strict dual-maker review across GST, TDS 7th & ROC deadlines" },
+      { label: "Multi-State GST Desk", value: "28 States / 8 UTs", detail: "Unified APOB, VPOB & e-commerce GST compliance across India" },
+    ],
+    localFaqTemplates: [
+      {
+        questionTemplate: "How does Service Dial prevent ITC reversals and DRC-01 notices for businesses in {city}?",
+        answerTemplate:
+          "We execute automated invoice-level GSTR-2B vs Tally/Zoho purchase register reconciliation before the 20th monthly GSTR-3B deadline, isolating defaulting vendors in {city} early under Section 16(2)(aa).",
+      },
+      {
+        questionTemplate: "Do you handle multi-state GST and E-Commerce VPOB registrations for {city} sellers?",
+        answerTemplate:
+          "Yes. Businesses operating out of {city} selling on Amazon, Flipkart, or Blinkit/Zepto warehouses receive end-to-end APOB/VPOB documentation, rent NOC verification, and state GST consolidation.",
+      },
+      {
+        questionTemplate: "What is covered under your annual ROC/MCA & Tax Audit retainer in {city}?",
+        answerTemplate:
+          "Our tax & secretarial desk prepares trial balance scrutiny, Section 44AB Form 3CD schedules, MSME Form MSME-1, AOC-4 financial statements, MGT-7 annual returns, and DPT-3 filings.",
+      },
+    ],
+  },
 };

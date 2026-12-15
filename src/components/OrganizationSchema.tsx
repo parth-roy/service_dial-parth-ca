@@ -8,14 +8,14 @@ export default function OrganizationSchema() {
 
   const schema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
+    "@type": ["Organization", "AccountingService", "LegalService"],
     name: "Service Dial Talent Management Private Limited",
     legalName: "Service Dial Talent Management Private Limited",
     alternateName: ["Service Dial", "ServiceDial", "Service Dial TM"],
     url: "https://servicedialtm.com",
     logo: "https://servicedialtm.com/logo.png",
     description:
-      "Service Dial is an Indian managed services provider specializing in tech-enabled payroll outsourcing, statutory labour law compliance (EPFO, ESIC, West Bengal PT & LWF), contract staffing, and IP/trademark protection. Established 2016 with 25+ years combined executive leadership tenure.",
+      "Service Dial is an Indian tech-enabled Accounts Department, Taxation (GST, TDS, ITR, Form 26QB), Statutory Labour Compliance (EPFO, ESIC, Multi-State PT & LWF), Managed Payroll, Contract Staffing, and IP/Trademark institution headquartered in Kolkata serving B2B and B2C clients Pan-India since 2016.",
     foundingDate: "2016-08-01",
     foundingLocation: {
       "@type": "Place",
@@ -27,16 +27,19 @@ export default function OrganizationSchema() {
       jobTitle: "Founder & Managing Director",
     },
     knowsAbout: [
+      "Outsourced Accounts Department & Bookkeeping",
+      "GST Registration, GSTR-1/3B/9/9C & DRC-01 Notice Defense",
+      "Income Tax Filing (ITR-1, ITR-2, ITR-3, ITR-4) & Form 26QB",
+      "Corporate Tax Audit Section 44AB & TDS 24Q/26Q/27Q",
+      "MCA / ROC Annual Filings (AOC-4, MGT-7)",
       "Outsourced Payroll Processing India",
       "EPFO & ESIC Statutory Compliance",
-      "West Bengal Professional Tax & LWF",
+      "Multi-State Professional Tax & LWF",
       "Contract Labour (CLRA) Staffing",
-      "CXO & Executive Search",
       "DPDP Act 2023 Payroll Compliance",
       "Trademark Registration India",
     ],
     identifier: "U74999WB2016PTC216954",
-    taxID: "U74999WB2016PTC216954",
     email: "connect@servicedialtm.com",
     telephone: "+91-8777864949",
     address: {
@@ -119,6 +122,26 @@ export default function OrganizationSchema() {
           "@type": "Offer",
           itemOffered: {
             "@type": "Service",
+            name: "Taxation, GST & MCA Compliance",
+            description:
+              "GST registration (including E-Commerce VPOB/APOB), monthly GSTR-1/3B, DRC-01 notice defense, Section 44AB tax audit, TDS 24Q/26Q, and ROC AOC-4/MGT-7 compliance.",
+            url: "https://servicedialtm.com/services/taxation-and-gst",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
+            name: "B2C Express Tax & MSME Filings",
+            description:
+              "Fast pan-India ITR-1/2/3/4 filing, Property Sale TDS Form 26QB, Income Tax Notice resolution (139(9)/143(1)), E-Commerce GST VPOB, and Udyam/Proprietorship registration.",
+            url: "https://servicedialtm.com/filings",
+          },
+        },
+        {
+          "@type": "Offer",
+          itemOffered: {
+            "@type": "Service",
             name: "Intellectual Property & Trademark Services",
             description:
               "Trademark filing, CGPDTM status check, trademark renewal, copyright registration, and IP fee calculation across all Indian jurisdictions.",
@@ -133,7 +156,9 @@ export default function OrganizationSchema() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(schema).replace(/</g, "\\u003c").replace(/>/g, "\\u003e"),
+      }}
     />
   );
 }

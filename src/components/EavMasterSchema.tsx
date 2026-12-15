@@ -16,7 +16,7 @@ export interface MasterServiceData {
   serviceType: string;
   areaServed?: string;
   areaServedUri?: string;
-  category?: "AccountingService" | "LegalService" | "EmploymentAgency" | "Service";
+  category?: "AccountingService" | "LegalService" | "EmploymentAgency" | "Service" | "TaxService";
 }
 
 export interface MasterPermitData {
@@ -34,6 +34,49 @@ export interface EavMasterSchemaProps {
   faqs?: MasterFaqItem[];
   serviceData?: MasterServiceData;
   permitData?: MasterPermitData;
+  skipFaqSchema?: boolean;
+}
+
+function serializeJsonLd(obj: object): string {
+  return JSON.stringify(obj)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e");
+}
+
+function buildCleanFaqSchema(
+  faqs: MasterFaqItem[],
+  url: string,
+  maxItems = 6
+) {
+  const seen = new Set<string>();
+  const clean: MasterFaqItem[] = [];
+
+  for (const faq of faqs) {
+    if (!faq?.question || !faq?.answer) continue;
+    const q = faq.question.trim().replace(/<[^>]*>/g, "");
+    const a = faq.answer.trim().replace(/<[^>]*>/g, "");
+    if (q.length < 8 || a.length < 15) continue;
+    const key = q.toLowerCase();
+    if (seen.has(key)) continue;
+    seen.add(key);
+    clean.push({ question: q, answer: a });
+    if (clean.length >= maxItems) break;
+  }
+
+  if (clean.length === 0) return null;
+
+  return {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: clean.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: f.answer,
+      },
+    })),
+  };
 }
 
 export default function EavMasterSchema({
@@ -45,9 +88,10 @@ export default function EavMasterSchema({
   faqs,
   serviceData,
   permitData,
+  skipFaqSchema = false,
 }: EavMasterSchemaProps) {
   const organizationNode = {
-    "@type": "Organization",
+    "@type": ["Organization", "AccountingService", "LegalService"],
     "@id": "https://servicedialtm.com/#organization",
     name: "Service Dial Talent Management Private Limited",
     alternateName: ["Service Dial", "Service Dial TM"],
@@ -79,12 +123,17 @@ export default function EavMasterSchema({
       availableLanguage: ["English", "Hindi", "Bengali"],
     },
     knowsAbout: [
+      "Outsourced Accounts Department & Bookkeeping (TallyPrime / Zoho Books)",
+      "GST Registration, GSTR-1/3B/9/9C & DRC-01 Notice Defense",
+      "Income Tax Return Filing (ITR-1, ITR-2, ITR-3, ITR-4 44AD/44ADA)",
+      "Property Sale TDS Form 26QB & NRI 27Q Compliance",
+      "Corporate Tax Audit Section 44AB & TDS 24Q/26Q",
+      "MCA / ROC Annual Filings (AOC-4, MGT-7, DIR-3 KYC)",
       "Managed HRMS & Payroll Outsourcing",
-      "Statutory Labour Law Compliance",
-      "Factories Act 1948 Form 1 Sanctions",
-      "Multi-State Professional Tax",
-      "CARO 2020 Fixed Asset Tagging",
-      "Contract Labour CLRA Licensing",
+      "Statutory Labour Law Compliance (EPFO, ESIC, Multi-State PT, LWF)",
+      "Factories Act 1948 Form 1 Sanctions & CLRA Licensing",
+      "CARO 2020 Fixed Asset & Inventory Audits",
+      "Trade Marks Act 1999 Registration & Section 9/11 Hearing Defense",
     ],
   };
 
@@ -113,13 +162,15 @@ export default function EavMasterSchema({
     inLanguage: "en-IN",
   };
 
-  const graphNodes: any[] = [organizationNode, webSiteNode, webPageNode];
+  const graphNodes: Record<string, unknown>[] = [organizationNode, webSiteNode, webPageNode];
 
-  // Polymorphic Service Node
   if (serviceData) {
-    const serviceType = serviceData.category || "Service";
-    const serviceNode: any = {
-      "@type": serviceType,
+    const schemaServiceType =
+      serviceData.category === "TaxService"
+        ? ["Service", "AccountingService"]
+        : serviceData.category || "Service";
+    const serviceNode: Record<string, unknown> = {
+      "@type": schemaServiceType,
       "@id": `${url}#service`,
       name: serviceData.name,
       description: serviceData.description,
@@ -133,14 +184,13 @@ export default function EavMasterSchema({
       serviceNode.areaServed = {
         "@type": "City",
         name: serviceData.areaServed,
-        sameAs: serviceData.areaServedUri,
+        ...(serviceData.areaServedUri ? { sameAs: serviceData.areaServedUri } : {}),
       };
     }
 
     graphNodes.push(serviceNode);
   }
 
-  // Government Permit Node
   if (permitData) {
     graphNodes.push({
       "@type": "GovernmentPermit",
@@ -157,7 +207,6 @@ export default function EavMasterSchema({
     });
   }
 
-  // Breadcrumbs Node
   if (breadcrumbs && breadcrumbs.length > 0) {
     graphNodes.push({
       "@type": "BreadcrumbList",
@@ -171,20 +220,9 @@ export default function EavMasterSchema({
     });
   }
 
-  // FAQPage Node
-  if (faqs && faqs.length > 0) {
-    graphNodes.push({
-      "@type": "FAQPage",
-      "@id": `${url}#faq`,
-      mainEntity: faqs.map((f) => ({
-        "@type": "Question",
-        name: f.question,
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: f.answer,
-        },
-      })),
-    });
+  if (!skipFaqSchema && faqs && faqs.length > 0) {
+    const faqNode = buildCleanFaqSchema(faqs, url, 6);
+    if (faqNode) graphNodes.push(faqNode);
   }
 
   const schemaJson = {
@@ -195,7 +233,7 @@ export default function EavMasterSchema({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaJson) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(schemaJson) }}
     />
   );
 }

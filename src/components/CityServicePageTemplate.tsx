@@ -12,6 +12,9 @@ import {
   getLocalInspectorate,
 } from "@/data/statutoryMatrix";
 import { getPriorityCityContent } from "@/data/priorityCityContent";
+import { getGeoStatutoryProfile } from "@/data/geoStatutoryDictionary";
+import { isCityIndexable } from "@/lib/cityContentQuality";
+import QuickCallbackStrip from "@/components/common/QuickCallbackStrip";
 
 interface CityServicePageTemplateProps {
   service: ServicePillar;
@@ -28,11 +31,16 @@ export default function CityServicePageTemplate({
   const minWageRule = STATE_MINIMUM_WAGES[city.stateSlug];
   const inspectorate = getLocalInspectorate(city.slug);
   const priorityCity = getPriorityCityContent(service.slug, city.slug);
+  const geoStat = getGeoStatutoryProfile(city.slug);
+  const indexable = isCityIndexable(city.slug);
 
   // Dynamic service-calibrated compliance nuance
   const serviceComplianceNuance = (() => {
     if (service.slug === "finance-and-audit") {
       return `Operating in ${city.name} (${city.state}) requires strict adherence to ${city.state} Professional Tax schedules, CARO 2020 Clause 3(i) & 3(ii) physical fixed asset and inventory verifications, GSTR-2B Input Tax Credit reconciliation timelines, and MSME 45-day payment disclosures under Section 43B(h).`;
+    }
+    if (service.slug === "taxation-and-gst") {
+      return `Corporate taxation in ${city.name} (${city.state}) requires accurate GSTR-2B ITC matching ahead of the 20th monthly GSTR-3B due date, Section 194C/194J/194Q Challan 281 TDS deposits by the 7th, Section 44AB Tax Audit Form 3CD disclosures, and timely MCA/RoC AOC-4 & MGT-7 governance.`;
     }
     if (service.slug === "hrms-and-payroll") {
       return `Payroll administration in ${city.name} requires adherence to the revised EPFO ₹25,000 wage ceiling (Notification S.O. 5109(E)), ${city.state} Professional Tax brackets, Labour Welfare Fund deductions, and timely ECR challan remittances.`;
@@ -130,6 +138,38 @@ export default function CityServicePageTemplate({
           fine: "Compounding penalty up to ₹25,000 plus sealing charges",
           prosecution: "Physical premises sealing and confiscation of unlicensed goods and inventory",
           authority: "Municipal Health Officer / Ward Trade Licensing Officer",
+        },
+      ];
+    }
+    if (service.slug === "taxation-and-gst") {
+      return [
+        {
+          statute: "CGST Act, 2017 – Section 16(2)(aa), 50 & Rule 88D",
+          violation: "Claiming ITC in GSTR-3B exceeding auto-populated GSTR-2B (DRC-01C trigger)",
+          fine: "Mandatory ITC reversal plus 18% p.a. interest & Rule 59(6) GSTR-1 block",
+          prosecution: "Rule 86A Electronic Credit Ledger freeze & Sec 73/74 DRC-01 demand",
+          authority: "Central CGST / State SGST Commissionerate",
+        },
+        {
+          statute: "Income Tax Act, 1961 – Section 44AB & 271B",
+          violation: "Failure to complete statutory Tax Audit (Form 3CD) above ₹1 Cr / ₹10 Cr limits",
+          fine: "0.5% of total sales/turnover up to ₹1,50,000 penalty under Section 271B",
+          prosecution: "Best-judgment scrutiny assessment & disallowance of deductions",
+          authority: "Income Tax Department (Faceless Assessment Unit)",
+        },
+        {
+          statute: "Income Tax Act, 1961 – Sec 40(a)(ia), 201(1A) & 234E",
+          violation: "Late TDS Challan 281 deposit beyond 7th or delayed Form 24Q/26Q/27Q return",
+          fine: "1.5% monthly interest + ₹200/day Sec 234E fee + 30% expense disallowance",
+          prosecution: "Prosecution under Sec 276B for unpaid deducted tax above statutory threshold",
+          authority: "CPC TDS (TRACES) / Assessing Officer",
+        },
+        {
+          statute: "Companies Act, 2013 – Sec 92, 137 & 403",
+          violation: "Late MCA/RoC filing of AOC-4 financial statements, MGT-7, or LLP Form 8/11",
+          fine: "₹100 per day per form with no upper ceiling on additional MCA fees",
+          prosecution: "DIN deactivation & director disqualification under Section 164(2)",
+          authority: "Registrar of Companies (MCA V3 Portal)",
         },
       ];
     }
@@ -419,6 +459,26 @@ export default function CityServicePageTemplate({
         },
       ];
     }
+    if (service.slug === "taxation-and-gst") {
+      return [
+        {
+          q: `How does Service Dial protect businesses in ${city.name} from GST DRC-01 and ASMT-10 notices?`,
+          a: `We reconcile your Tally/Zoho purchase register against portal GSTR-2B by the 18th of every month before GSTR-3B offset on the 20th. Any defaulting supplier in ${city.name} is flagged before payment release, preventing Rule 88D (DRC-01C) intimations and Section 73/74 ITC demands.`,
+        },
+        {
+          q: `Can Service Dial handle E-Commerce VPOB/APOB GST registrations from ${city.name} across other states?`,
+          a: `Yes. D2C brands and marketplace sellers in ${city.name} scaling across Amazon FBA, Flipkart, Blinkit, or Zepto receive end-to-end state APOB/VPOB documentation, rent NOC verification, and monthly consolidated GSTR-1/3B filings.`,
+        },
+        {
+          q: `What is included in your Section 44AB Tax Audit and corporate TDS 24Q/26Q retainer in ${city.name}?`,
+          a: `We verify monthly TDS deductions (192, 194C, 194J, 194I, 194Q), clear Challan 281 before the 7th, file quarterly FVU-validated TRACES returns, prepare Form 3CD Clause 22 (MSME 43B(h)) and Clause 34 schedules, and handle corporate ITR-6 filings.`,
+        },
+        {
+          q: `Do you manage RoC / MCA annual filings (AOC-4, MGT-7, LLP Form 8 & 11) in ${city.state}?`,
+          a: `Yes. Our tax and secretarial desk tracks ADT-1, DPT-3, MSME-1, AOC-4, MGT-7/7A, and DIR-3 KYC deadlines for Private Limited companies and LLPs registered across ${city.state}, eliminating ₹100/day MCA additional penalties.`,
+        },
+      ];
+    }
     if (service.slug === "finance-and-audit") {
       return [
         {
@@ -609,6 +669,7 @@ export default function CityServicePageTemplate({
           { name: `${city.name}`, url: `https://servicedialtm.com/services/${service.slug}/${city.slug}` },
         ]}
         faqs={deepFaqs.map((f) => ({ question: f.q, answer: f.a }))}
+        skipFaqSchema={!indexable}
         serviceData={{
           name: `${service.name} in ${city.name}`,
           description: blufAnswer,
@@ -618,6 +679,8 @@ export default function CityServicePageTemplate({
           category:
             service.slug === "finance-and-audit"
               ? "AccountingService"
+              : service.slug === "taxation-and-gst"
+              ? "TaxService"
               : service.slug === "compliance-services"
               ? "LegalService"
               : service.slug === "staffing-and-recruitment"
@@ -738,9 +801,65 @@ export default function CityServicePageTemplate({
                     View {city.state} Hub Directory
                   </Link>
                 </div>
+
+                <div className="mt-8">
+                  <QuickCallbackStrip
+                    defaultService={`${service.name} (${city.name})`}
+                    defaultCity={city.name}
+                    badgeText={`Direct ${city.name} Specialist Desk · Under Bilateral NDA`}
+                    heading={`Get Immediate ${service.shortName} Support in ${city.name}`}
+                    subheading={`Routed straight to our ${service.shortName} Practice Desk — transparent scope & turnaround within hours.`}
+                    analyticsChannel={`city_hero_strip_${service.slug}`}
+                  />
+                </div>
               </div>
             </ScrollReveal>
           </section>
+
+          {/* ── 8-VECTOR LOCAL STATUTORY & TAX AUTHORITY PROFILE ── */}
+          {geoStat && (
+            <section className="rounded-3xl border border-slate-200/90 bg-white p-6 sm:p-8 shadow-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
+                <div>
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#0284c7]">
+                    Local Jurisdiction &amp; Statutory Vectors · {geoStat.cityName}
+                  </span>
+                  <h2 className="font-outfit text-xl sm:text-2xl font-bold text-slate-900 mt-0.5">
+                    Competent Tax, RoC, Municipal &amp; Labour Authorities for {geoStat.cityName}
+                  </h2>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-slate-100 text-xs font-semibold text-slate-700">
+                  {geoStat.state} Jurisdiction
+                </span>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 text-xs">
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">GST Commissionerate</span>
+                  <span className="text-slate-600">{geoStat.gstJurisdiction}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">RoC / MCA Bench</span>
+                  <span className="text-slate-600">{geoStat.rocBench}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">Municipal Trade Act</span>
+                  <span className="text-slate-600">{geoStat.municipalTradeAct}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">Professional Tax Rule</span>
+                  <span className="text-slate-600">{geoStat.ptPortalRule}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">LWF &amp; S&amp;E Thresholds</span>
+                  <span className="text-slate-600">{geoStat.lwfAuthority}</span>
+                </div>
+                <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                  <span className="font-bold text-slate-900 block mb-0.5">Trademark Registry Bench</span>
+                  <span className="text-slate-600">{geoStat.trademarkRegistry}</span>
+                </div>
+              </div>
+            </section>
+          )}
 
           {/* ── PRIORITY MARKET STATUTORY & PRACTITIONER DESK (WHERE CONFIGURED) ── */}
           {priorityCity && (

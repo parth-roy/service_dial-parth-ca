@@ -117,6 +117,40 @@ const TOOLS_CATALOG: ToolItem[] = [
     ctaText: "Explore CARO 2020 Audit →",
     accent: "from-[#01adf7] via-[#2e0d82] to-[#FF6FBF]",
   },
+  {
+    slug: "accounts-department-tco-calculator",
+    title: "Outsourced Accounts Department TCO Calculator",
+    badge: "CFO Benchmark",
+    tagline: "In-House Accounting Staff vs Managed Service Dial Pod",
+    description:
+      "Model monthly and annual cost savings when moving daily Tally/Zoho bookkeeping, bank recos, and GST/TDS execution from fragile single-person hiring to a managed CMA/CA pod.",
+    href: "/tools/accounts-department-tco-calculator",
+    features: [
+      "Transaction-volume scaled monthly pod benchmarking",
+      "Hidden statutory overhead & CA review modeling",
+      "Attrition & GSTR-2B risk comparison",
+      "Instant CFO proposal generation",
+    ],
+    ctaText: "Calculate Accounts TCO →",
+    accent: "from-[#b80f68] to-[#2e0d82]",
+  },
+  {
+    slug: "property-tds-26qb-calculator",
+    title: "Form 26QB Property TDS & Penalty Calculator (1% Sec 194-IA)",
+    badge: "B2C / Property Buyers",
+    tagline: "Sale vs Stamp Value, Joint Pairs & Late Fee Estimator",
+    description:
+      "Compute 1% property purchase TDS above ₹50 Lakhs across multiple buyers and sellers, estimate Sec 234E late fees, and flag NRI Section 195 Form 27Q transactions.",
+    href: "/tools/property-tds-26qb-calculator",
+    features: [
+      "Joint buyer × seller Form 26QB challan splitting",
+      "Sec 234E ₹200/day & Sec 201(1A) interest preview",
+      "NRI seller Sec 195 compliance safeguard",
+      "Same-day Form 16B retrieval booking",
+    ],
+    ctaText: "Launch 26QB Calculator →",
+    accent: "from-[#0284c7] to-[#b80f68]",
+  },
 ];
 
 export default function ToolsDirectoryPage() {

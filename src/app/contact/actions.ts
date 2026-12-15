@@ -3,6 +3,7 @@
 import dbConnect from "@/lib/mongodb";
 import { LeadInquiry } from "@/models/Conversion";
 import { syncLeadToGoogleSheets } from "@/lib/sheetsSync";
+import { assignLeadOwner } from "@/lib/leadRouting";
 import { headers } from "next/headers";
 import fs from "node:fs/promises";
 import path from "node:path";
@@ -72,15 +73,14 @@ export async function submitContactLead(
       };
     }
 
-    // Lead Qualification Scoring
-    let priority: "URGENT_SLA_72H" | "STANDARD_ENTERPRISE" | "STRATEGIC_PLANNING" =
-      "STANDARD_ENTERPRISE";
-
-    if (timeline === "urgent_72h" || headcount === "200_1000" || headcount === "1000_plus") {
-      priority = "URGENT_SLA_72H";
-    } else if (timeline === "strategic_planning") {
-      priority = "STRATEGIC_PLANNING";
-    }
+    // Lead Qualification Scoring & Practice Desk Routing
+    const routing = assignLeadOwner({
+      service,
+      city: operatingCity,
+      headcount,
+      timeline,
+    });
+    const priority = routing.priorityLevel;
 
     const leadId = `SD-${Date.now().toString(36).toUpperCase()}-${Math.floor(
       1000 + Math.random() * 9000
@@ -164,7 +164,7 @@ export async function submitContactLead(
       timeline,
       headcount,
       priority,
-      message,
+      message: `${message} [Desk: ${routing.desk} | SLA: ${routing.slaTarget}]`.trim(),
       sourceUrl: referrer || "https://servicedialtm.com/contact",
       dpdpConsent: true,
     });

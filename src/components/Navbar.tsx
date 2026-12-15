@@ -32,6 +32,11 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
     tagline: "Expert corporate accounting, accounts payable/receivable automation, and statutory internal audits.",
     services: [
       {
+        title: "Outsourced Accounts Department",
+        desc: "Full-stack TallyPrime & Zoho Books bookkeeping, bank reco, MSME 43B(h) & Day-5 financial close.",
+        href: "/services/finance-and-audit/outsourced-accounts-department",
+      },
+      {
         title: "Accounts Payable Outsourcing",
         desc: "AP without the bottlenecks: 3-way invoice matching, MSME 43B(h) compliance, and vendor reconciliation.",
         href: "/services/finance-and-audit/accounts-payable-outsourcing",
@@ -187,6 +192,55 @@ const SERVICE_CATEGORIES: ServiceCategory[] = [
         title: "Recruitment Process Outsourcing (RPO)",
         desc: "End-to-end recruitment lifecycle outsourcing with dedicated on-site talent acquisition specialists.",
         href: "/services/staffing-and-recruitment/recruitment-process-outsourcing-rpo",
+      },
+    ],
+  },
+  {
+    id: "taxation",
+    label: "TAXATION, GST & EXPRESS FILINGS",
+    title: "Corporate Taxation, GST & B2C Express Desk",
+    href: "/services/taxation-and-gst",
+    tagline: "Corporate GST retainers, DRC-01 notice defense, 44AB tax audit, ROC filings, plus B2C ITR & 26QB express filing.",
+    services: [
+      {
+        title: "Corporate GST Retainer & DRC-01 Defense",
+        desc: "Monthly GSTR-1/3B/2B matching, 9/9C audits, multi-state VPOB GST & ASMT-10/DRC-01 replies.",
+        href: "/services/taxation-and-gst/gst-retainer-and-notices",
+      },
+      {
+        title: "Tax Audit (44AB) & Corporate TDS",
+        desc: "Form 3CD schedules, ITR-6, Challan 281 before 7th & quarterly 24Q/26Q/27Q filings.",
+        href: "/services/taxation-and-gst/corporate-tax-audit-tds",
+      },
+      {
+        title: "ROC / MCA Annual Compliance",
+        desc: "AOC-4, MGT-7/7A, DPT-3, MSME-1, LLP Form 8/11 & DIR-3 KYC zero-penalty governance.",
+        href: "/services/taxation-and-gst/roc-mca-compliance",
+      },
+      {
+        title: "ITR-1/2/3/4 Express Tax Filing (B2C)",
+        desc: "CA-verified ITR filing for salaried, F&O, capital gains, 44ADA freelancers & NRIs.",
+        href: "/filings/itr-filing",
+      },
+      {
+        title: "Property TDS Form 26QB (1% Sec 194-IA)",
+        desc: "Same-day 26QB challans, joint buyer/seller splits & TRACES Form 16B download.",
+        href: "/filings/form-26qb-property-tds",
+      },
+      {
+        title: "E-Commerce VPOB GST & Startup Setup",
+        desc: "Amazon/Flipkart APOB/VPOB GST, Udyam MSME, FSSAI & Proprietorship/LLP setup.",
+        href: "/filings/ecommerce-gst-vpob",
+      },
+      {
+        title: "CFO & Controller Decision Desk",
+        desc: "In-House vs Outsourced Accounts TCO, GST Notice SOPs & Monthly Close Calendars.",
+        href: "/cfo-desk",
+      },
+      {
+        title: "Accounts TCO & 26QB Calculators",
+        desc: "Benchmark Accounts Pod cost savings and compute 1% Form 26QB property TDS live.",
+        href: "/tools/accounts-department-tco-calculator",
       },
     ],
   },

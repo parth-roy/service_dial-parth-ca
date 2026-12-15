@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CITIES_DATA } from "@/data/locations";
 import { SERVICES_CATALOG } from "@/data/services";
+import { isCityIndexable } from "@/lib/cityContentQuality";
 
 /**
  * Generates unshadowed, single-brand-suffix Metadata for city-specific B2B service pages.
@@ -96,15 +97,38 @@ export function getCityServiceMetadata(serviceSlug: string, citySlug: string): M
       description = `Premier regulatory staffing and recruitment services in ${city.name}, ${city.state}. Deploy compliant contract, IT, and executive workforce with 100% statutory adherence.`;
     }
   } else if (serviceSlug === "finance-and-audit") {
-    title = `Finance, Accounting & Internal Audit Outsourcing in ${city.name}`;
-    description = `Enterprise finance and accounting outsourcing in ${city.name}, ${city.state}. AP/AR MSME 43B(h) compliance, Record to Report, and CARO 2020 audit readiness.`;
+    title = `Outsourced Accounts Dept, Audit & Virtual CFO in ${city.name}`;
+    description = `Managed Accounts Department, Tally/Zoho bookkeeping, CARO 2020 fixed asset & inventory audits, MSME 43B(h), and Virtual CFO services in ${city.name}, ${city.state}.`;
+  } else if (serviceSlug === "taxation-and-gst") {
+    if (citySlug === "kolkata") {
+      title = "GST Consultant, Tax Audit 44AB & ROC Filing in Kolkata | DRC-01 Desk";
+      description =
+        "Corporate GST retainer, GSTR-2B ITC reconciliation, ASMT-10/DRC-01 notice defense, Section 44AB tax audit, TDS 24Q/26Q, and RoC Kolkata AOC-4/MGT-7 compliance.";
+    } else if (citySlug === "mumbai") {
+      title = "GST Retainer, Corporate Tax Audit & ROC Compliance in Mumbai";
+      description =
+        "End-to-end GST filing, multi-state VPOB/APOB, DRC-01 notice representation, Sec 44AB tax audit, and RoC Mumbai annual filings for corporates & D2C brands.";
+    } else if (citySlug === "bengaluru") {
+      title = "Startup GST, TDS, 44AB Tax Audit & ROC Compliance in Bengaluru";
+      description =
+        "Managed GST, GSTR-2B reconciliation, ESOP/NRI 27Q TDS, RoC Bengaluru AOC-4/MGT-7 filings, and SaaS/D2C e-commerce VPOB GST governance in Bengaluru.";
+    } else if (citySlug === "delhi") {
+      title = "GST Advisory, Income Tax Audit & ROC Compliance in Delhi NCR";
+      description =
+        "Monthly GSTR-1/3B/2B matching, DRC-01 notice defense, Section 44AB tax audit, corporate TDS 26Q, and RoC Delhi annual MCA compliance services.";
+    } else {
+      title = `GST Retainer, Income Tax Audit & ROC Filing in ${city.name}`;
+      description = `Corporate GST compliance, GSTR-2B reconciliation, Section 44AB tax audit, TDS 24Q/26Q returns, and MCA/ROC governance in ${city.name}, ${city.state}.`;
+    }
   }
 
   const canonicalUrl = `https://servicedialtm.com/services/${service.slug}/${city.slug}`;
+  const indexable = isCityIndexable(city.slug);
 
   return {
     title,
     description,
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: {
       canonical: canonicalUrl,
     },
